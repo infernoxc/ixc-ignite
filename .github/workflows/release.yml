@@ -8,7 +8,6 @@ name: Build and test
 on:
   push:
     branches: [main, rust, 'release-*']
-    tags: ['v*']
   pull_request:
   workflow_dispatch:
 
@@ -85,9 +84,9 @@ jobs:
             **/functest-result.txt
             **/cleanmachine-result.txt
 
-  # A version tag publishes the tested build as the latest release.
+  # On main, a version in Cargo.toml that has no release yet is published, from the tested build, as the latest release.
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     needs: build
     runs-on: windows-latest
     permissions:
@@ -119,6 +118,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $tag = "${{ github.ref_name }}"
-          $ver = $tag.TrimStart('v')
-          gh release create $tag rel\IXC-Ignite.exe rel\IXC-Ignite.exe.sha256 rel\IXC-PC-Ready.exe rel\IXC-PC-Ready.exe.sha256 --title "IXC Ignite $ver" --notes-file rel\notes.md --latest
+          $ErrorActionPreference = 'Continue'
+          $ver = ((Select-String Cargo.toml -Pattern '^version = "(.+)"' | Select-Object -First 1).Matches[0].Groups[1].Value)
+          $tag = "v$ver"
+          gh release view $tag 2>$null | Out-Null
+          if ($LASTEXITCODE -eq 0) { Write-Host "$tag is already published"; exit 0 }
+          gh release create $tag --target "${{ github.sha }}" rel\IXC-Ignite.exe rel\IXC-Ignite.exe.sha256 rel\IXC-PC-Ready.exe rel\IXC-PC-Ready.exe.sha256 --title "IXC Ignite $ver" --notes-file rel\notes.md --latest
