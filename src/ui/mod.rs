@@ -1007,7 +1007,7 @@ mod click_tests {
         // Settings: update check reaches GitHub
         nav(&mut h, "Settings & About");
         h.get_by_label("Check for updates").click();
-        assert!(wait_for(&mut h, "1.3.0", 60) || wait_for(&mut h, "up to date", 5) || wait_for(&mut h, "newest", 5), "update check gave no answer");
+        assert!(wait_for(&mut h, "latest version", 60) || wait_for(&mut h, "is available", 2), "update check gave no answer");
 
         // Smart Tune: a tuning change must ask about a restore point first, and Cancel must change nothing
         crate::safety::set_mode("ask");
