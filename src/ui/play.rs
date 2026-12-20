@@ -185,10 +185,13 @@ impl Dash {
             });
             if let Ok(h) = sh.hist.lock() {
                 ui.add_space(6.0);
-                ui.label(RichText::new("Last two minutes: CPU (orange), GPU (green), memory (grey)").color(MUTED).size(11.0));
-                spark(ui, &h.cpu, 100.0, ACCENT);
-                spark(ui, &h.gpu, 100.0, GOOD);
-                spark(ui, &h.ram, 100.0, MUTED);
+                ui.horizontal(|ui| {
+                    ui.label(RichText::new("Last two minutes").color(MUTED).size(11.5));
+                    ui.label(RichText::new("━ CPU").color(ACCENT).size(11.5));
+                    ui.label(RichText::new("━ GPU").color(GOOD).size(11.5));
+                    ui.label(RichText::new("━ Memory").color(Color32::from_rgb(120, 160, 255)).size(11.5));
+                });
+                spark_multi(ui, &[(&h.cpu, ACCENT), (&h.gpu, GOOD), (&h.ram, Color32::from_rgb(120, 160, 255))]);
             }
         });
         ui.add_space(8.0);

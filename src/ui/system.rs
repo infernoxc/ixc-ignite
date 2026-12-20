@@ -191,8 +191,14 @@ impl Debloat {
                     self.sel.insert(String::new());
                 }
             });
+            if !list.iter().any(|a| a.recommended) {
+                card(ui, |ui| {
+                    ui.label(RichText::new("Nothing on the list is left to remove").font(super::semibold(15.0)).color(GOOD));
+                    ui.label(RichText::new(format!("None of the {} apps this page recommends removing is installed on this PC.", crate::debloat::CATALOG.len())).color(MUTED));
+                });
+            }
             let mut cat = String::new();
-            for a in &list {
+            for a in list.iter().filter(|a| a.recommended || a.category != crate::debloat::OTHER) {
                 if a.category != cat {
                     cat = a.category.clone();
                     section(ui, &cat, "");
@@ -215,6 +221,22 @@ impl Debloat {
                     ui.label(RichText::new(&a.why).color(MUTED));
                 });
                 ui.add_space(2.0);
+            }
+            let others: Vec<&crate::debloat::BloatApp> = list.iter().filter(|a| !a.recommended && a.category == crate::debloat::OTHER).collect();
+            if !others.is_empty() {
+                ui.add_space(8.0);
+                egui::CollapsingHeader::new(RichText::new(format!("Other Store apps on this PC ({}) - not recommended, only if you know what they are", others.len())).color(MUTED)).id_salt("other_store").default_open(false).show(ui, |ui| {
+                    for a in others {
+                        let mut on = self.sel.contains(&a.full_name);
+                        if ui.checkbox(&mut on, &a.title).changed() {
+                            if on {
+                                self.sel.insert(a.full_name.clone());
+                            } else {
+                                self.sel.remove(&a.full_name);
+                            }
+                        }
+                    }
+                });
             }
             let removed = crate::debloat::removed();
             if !removed.is_empty() {

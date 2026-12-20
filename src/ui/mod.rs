@@ -415,18 +415,40 @@ pub fn choice_card(ui: &mut egui::Ui, selected: bool, title: &str, desc: &str, w
     let stroke = if selected { egui::Stroke::new(1.5, ACCENT) } else { egui::Stroke::new(1.0, Color32::from_rgb(44, 46, 54)) };
     let inner = egui::Frame::new().fill(fill).stroke(stroke).corner_radius(10.0).inner_margin(egui::Margin::symmetric(14, 10)).show(ui, |ui| {
         ui.set_width(width - 28.0);
-        ui.set_min_height(44.0);
-        ui.horizontal(|ui| {
-            ui.label(RichText::new(if selected { "◉" } else { "○" }).size(16.0).color(if selected { ACCENT } else { MUTED }));
-            ui.label(RichText::new(title).font(semibold(15.0)).color(if selected { ACCENT } else { Color32::from_gray(230) }));
+        ui.vertical(|ui| {
+            ui.set_min_height(44.0);
+            ui.horizontal(|ui| {
+                ui.label(RichText::new(if selected { "◉" } else { "○" }).size(16.0).color(if selected { ACCENT } else { MUTED }));
+                ui.label(RichText::new(title).font(semibold(15.0)).color(if selected { ACCENT } else { Color32::from_gray(230) }));
+            });
+            ui.add(egui::Label::new(RichText::new(desc).color(MUTED)).wrap());
         });
-        ui.label(RichText::new(desc).color(MUTED));
     });
     let r = ui.interact(inner.response.rect, ui.scope_id().with(("choice", title)), egui::Sense::click());
     if r.hovered() {
         ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
     }
     r.clicked()
+}
+
+/// One chart with several 0-100 % lines and guide lines at 25/50/75 %.
+pub fn spark_multi(ui: &mut egui::Ui, series: &[(&Vec<f32>, Color32)]) {
+    let (rect, _) = ui.allocate_exact_size(egui::vec2(ui.available_width().min(620.0), 96.0), egui::Sense::hover());
+    let p = ui.painter_at(rect);
+    p.rect_filled(rect, 6.0, Color32::from_rgb(22, 23, 28));
+    for q in [0.25f32, 0.5, 0.75] {
+        let y = rect.bottom() - rect.height() * q;
+        p.line_segment([egui::pos2(rect.left(), y), egui::pos2(rect.right(), y)], egui::Stroke::new(1.0, Color32::from_rgb(34, 36, 42)));
+    }
+    p.text(egui::pos2(rect.right() - 4.0, rect.top() + 2.0), egui::Align2::RIGHT_TOP, "100%", egui::FontId::proportional(10.0), MUTED);
+    for (data, color) in series {
+        let n = data.len();
+        if n < 2 {
+            continue;
+        }
+        let pts: Vec<egui::Pos2> = data.iter().enumerate().map(|(i, v)| egui::pos2(rect.left() + rect.width() * i as f32 / (n - 1) as f32, rect.bottom() - 2.0 - (rect.height() - 4.0) * (v / 100.0).clamp(0.0, 1.0))).collect();
+        p.add(egui::Shape::line(pts, egui::Stroke::new(1.8, *color)));
+    }
 }
 
 pub fn spark(ui: &mut egui::Ui, data: &[f32], max: f32, color: Color32) {

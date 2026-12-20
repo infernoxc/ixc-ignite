@@ -89,12 +89,14 @@ pub struct BloatApp {
     pub selected: bool,
 }
 
+pub const OTHER: &str = "Other Store apps (your choice)";
+
 pub fn is_protected(name: &str) -> bool {
     if NEVER_REMOVE.iter().any(|n| n.eq_ignore_ascii_case(name)) {
         return true;
     }
     let l = name.to_lowercase();
-    ["vclibs", "net.native", "framework", "webview", "runtime", "nvidia", "radeon", "realtek", "advancedmicro", ".amd", "intelcorp", "security", "riotgames", "valve", ".steam", "battleye"].iter().any(|k| l.contains(k))
+    ["vclibs", "net.native", "framework", "webview", "runtime", "nvidia", "radeon", "realtek", "advancedmicro", ".amd", "intelcorp", "security", "riotgames", "valve", ".steam", "battleye", "videoextension", "imageextension", "mediaextension", "applicationcompatibilityenhancements", "windowsappruntime"].iter().any(|k| l.contains(k))
         || l.starts_with("amd")
         || l.starts_with("intel")
         || l.starts_with("steam")
@@ -167,7 +169,7 @@ pub fn build_list(pk: &[Pkg]) -> Vec<BloatApp> {
         if l.starts_with("microsoft.windows.") || l.starts_with("windows.") || l.starts_with("microsoftwindows.") || l.starts_with("microsoft.ui") {
             continue;
         }
-        res.push(BloatApp { title: p.name.clone(), category: "Other Store apps (your choice)".into(), risk: "Medium".into(), recommended: false, why: "Not in the recommended list. Remove it only if you know what it is.".into(), full_name: p.full.clone(), family: p.family.clone(), name: p.name.clone(), selected: false });
+        res.push(BloatApp { title: p.name.clone(), category: OTHER.into(), risk: "Medium".into(), recommended: false, why: "Not in the recommended list. Remove it only if you know what it is.".into(), full_name: p.full.clone(), family: p.family.clone(), name: p.name.clone(), selected: false });
     }
     res
 }
