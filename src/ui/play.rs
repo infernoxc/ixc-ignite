@@ -38,16 +38,20 @@ impl Setup {
         page_head(ui, "Quick Setup", "Set this PC up for gaming in one go. Pick how you play, tick what you want, press Apply. Everything can be undone later from its own page.", "");
         if let Some(hw) = &sh.hw {
             card(ui, |ui| {
-                ui.label(RichText::new("Your PC").strong());
-                ui.label(RichText::new(hw.summary()).monospace().size(12.0));
+                ui.label(RichText::new("Your PC").font(super::semibold(15.0)));
+                ui.add_space(4.0);
+                super::pc_grid(ui, hw, "setup_pc");
             });
         }
         section(ui, "1. How do you use this PC?", "");
-        ui.horizontal_wrapped(|ui| {
+        let col_w = ((ui.available_width() - 12.0) / 2.0).max(200.0);
+        egui::Grid::new("setup_styles").num_columns(2).spacing([12.0, 12.0]).show(ui, |ui| {
             for (i, (t, d, _)) in STYLES.iter().enumerate() {
-                let r = ui.add_sized([230.0, 54.0], egui::Button::selectable(self.style == i, RichText::new(format!("{t}\n{d}")).size(12.5)));
-                if r.clicked() {
+                if choice_card(ui, self.style == i, t, d, col_w) {
                     self.style = i;
+                }
+                if i % 2 == 1 {
+                    ui.end_row();
                 }
             }
         });
@@ -155,7 +159,7 @@ impl Dash {
                     gauge(ui, "GPU", 0.0, "n/a");
                 }
                 let r = if s.ram_total_mb > 0.0 { s.ram_used_mb / s.ram_total_mb } else { 0.0 };
-                gauge(ui, "Memory", r as f32, &format!("{} of {}", mb(s.ram_used_mb), mb(s.ram_total_mb)));
+                gauge(ui, "Memory", r as f32, &format!("{:.1} / {:.0} GB", s.ram_used_mb / 1024.0, s.ram_total_mb / 1024.0));
                 let vram_total = sh.hw.as_ref().and_then(|h| h.main_gpu().map(|g| g.vram_mb as f64)).unwrap_or(0.0);
                 gauge(ui, "Video memory", if vram_total > 0.0 { (s.vram_used_mb / vram_total) as f32 } else { 0.0 }, &mb(s.vram_used_mb));
                 gauge(ui, "Disk busy", if s.disk.ok() { s.disk.value as f32 / 100.0 } else { 0.0 }, &if s.disk.ok() { format!("{:.0}%", s.disk.value) } else { "n/a".into() });
@@ -232,7 +236,7 @@ impl Dash {
         let Some(hw) = sh.hw.clone() else { return };
         section(ui, "This PC", "");
         card(ui, |ui| {
-            ui.label(RichText::new(hw.summary()).monospace().size(12.5));
+            super::pc_grid(ui, &hw, "dash_pc");
         });
         let mut findings = hw.findings.clone();
         findings.extend(crate::tune::advice(&hw).into_iter().filter(|f| f.level < 2));
@@ -1048,7 +1052,7 @@ impl Overlays {
                     }
                 });
                 ui.label(c.what);
-                ui.label(RichText::new(format!("If you block it: {}", c.if_blocked)).color(if c.locked { GOOD } else { WARN }));
+                ui.label(RichText::new(format!("{} {}", if c.locked { "Always kept on:" } else { "If you block it:" }, c.if_blocked)).color(if c.locked { GOOD } else { WARN }));
                 egui::CollapsingHeader::new(RichText::new(format!("Files and layers ({})", c.dx_files.len() + c.vk.len())).size(12.0).color(MUTED)).id_salt(format!("ov{}", c.id)).show(ui, |ui| {
                     for f in &c.dx_files {
                         ui.label(RichText::new(format!("{}  {}", if crate::overlays::is_blocked(f) { "[blocked]" } else { "[loads]" }, f)).monospace().size(11.0));

@@ -22,6 +22,7 @@ ureq = { version = "3", default-features = false, features = ["native-tls", "gzi
 
 [target.'cfg(windows)'.dependencies]
 eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts"] }
+egui = { version = "0.38", default-features = false, features = ["default_fonts", "monochrome_emoji_fonts"] }
 winreg = "0.56"
 wmi = "0.18"
 sysinfo = { version = "0.40", default-features = false, features = ["system", "disk"] }

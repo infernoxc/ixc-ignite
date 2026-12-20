@@ -308,6 +308,10 @@ impl Startup {
                         }
                         if s.protected {
                             chip(ui, "locked", MUTED);
+                        } else if s.enabled {
+                            chip(ui, "starts with Windows", GOOD);
+                        } else {
+                            chip(ui, "off", MUTED);
                         }
                         ui.label(RichText::new(&s.source).color(MUTED).size(11.5));
                         if crate::startup::changed(s) && ui.small_button("Reset").clicked() {
@@ -990,7 +994,7 @@ impl SettingsPage {
                 Settings::set_bool("update_check", v);
             }
         });
-        section(ui, "Restore points", "Before the first change in each session the app makes a Windows restore point. It covers Windows settings, not your documents.");
+        section(ui, "Restore points", "A restore point is a safety net for tuning changes. By default the app asks once per session, before the first tuning change. It covers Windows settings, not your documents.");
         card(ui, |ui| {
             ui.horizontal(|ui| {
                 ui.label("Before the first tuning change of a session:");

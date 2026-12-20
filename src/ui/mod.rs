@@ -395,10 +395,38 @@ pub fn gauge(ui: &mut egui::Ui, label: &str, value: f32, text: &str) {
     ui.vertical(|ui| {
         ui.set_width(150.0);
         ui.label(RichText::new(label).color(MUTED));
-        ui.label(RichText::new(text).size(22.0).strong());
+        ui.label(RichText::new(text).font(semibold(22.0)));
         let col = if value > 0.9 { BAD } else if value > 0.75 { WARN } else { ACCENT };
-        ui.add(egui::ProgressBar::new(value.clamp(0.0, 1.0)).desired_width(140.0).fill(col));
+        let (rect, _) = ui.allocate_exact_size(egui::vec2(140.0, 6.0), egui::Sense::hover());
+        let p = ui.painter_at(rect);
+        p.rect_filled(rect, 3.0, Color32::from_rgb(40, 42, 50));
+        let v = value.clamp(0.0, 1.0);
+        if v > 0.0 {
+            let mut f = rect;
+            f.set_width((rect.width() * v).max(4.0));
+            p.rect_filled(f, 3.0, col);
+        }
     });
+}
+
+/// A big clickable card for picking one option. Returns true when clicked.
+pub fn choice_card(ui: &mut egui::Ui, selected: bool, title: &str, desc: &str, width: f32) -> bool {
+    let fill = if selected { Color32::from_rgb(58, 32, 20) } else { CARD };
+    let stroke = if selected { egui::Stroke::new(1.5, ACCENT) } else { egui::Stroke::new(1.0, Color32::from_rgb(44, 46, 54)) };
+    let inner = egui::Frame::new().fill(fill).stroke(stroke).corner_radius(10.0).inner_margin(egui::Margin::symmetric(14, 10)).show(ui, |ui| {
+        ui.set_width(width - 28.0);
+        ui.set_min_height(44.0);
+        ui.horizontal(|ui| {
+            ui.label(RichText::new(if selected { "◉" } else { "○" }).size(16.0).color(if selected { ACCENT } else { MUTED }));
+            ui.label(RichText::new(title).font(semibold(15.0)).color(if selected { ACCENT } else { Color32::from_gray(230) }));
+        });
+        ui.label(RichText::new(desc).color(MUTED));
+    });
+    let r = ui.interact(inner.response.rect, ui.scope_id().with(("choice", title)), egui::Sense::click());
+    if r.hovered() {
+        ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
+    }
+    r.clicked()
 }
 
 pub fn spark(ui: &mut egui::Ui, data: &[f32], max: f32, color: Color32) {
@@ -453,6 +481,13 @@ const NAV: &[(Page, &str, &str)] = &[
     (Page::Installed, "Installed Apps", "Apps"),
     (Page::Settings, "Settings & About", "App"),
 ];
+
+/// `--size WxH`: start the window at this size (used to test snapped and small windows).
+fn test_size() -> Option<[f32; 2]> {
+    let v = std::env::args().skip_while(|a| a != "--size").nth(1)?;
+    let (w, h) = v.split_once('x')?;
+    Some([w.parse().ok()?, h.parse().ok()?])
+}
 
 /// `--screenshots <folder>`: visits every page and saves what it shows (used to test the interface).
 struct Shots {
@@ -590,7 +625,78 @@ impl App {
     }
 }
 
+/// Windows' own Segoe UI for text (clearer than the built-in font), with emoji and symbol fallbacks.
+fn setup_fonts(ctx: &egui::Context) {
+    let mut f = egui::FontDefinitions::default();
+    let dir = std::path::PathBuf::from(std::env::var("WINDIR").unwrap_or_else(|_| r"C:\Windows".into())).join("Fonts");
+    let mut load = |key: &str, file: &str| -> bool {
+        match std::fs::read(dir.join(file)) {
+            Ok(b) if b.len() > 1000 => {
+                f.font_data.insert(key.into(), std::sync::Arc::new(egui::FontData::from_owned(b)));
+                true
+            }
+            _ => false,
+        }
+    };
+    let ui_font = load("SegoeUI", "segoeui.ttf");
+    let semi = load("SegoeUISemibold", "seguisb.ttf");
+    let sym = load("SegoeUISymbol", "seguisym.ttf");
+    let prop = f.families.get(&egui::FontFamily::Proportional).cloned().unwrap_or_default();
+    let mut main: Vec<String> = vec![];
+    if ui_font {
+        main.push("SegoeUI".into());
+    }
+    main.extend(prop.iter().cloned());
+    if sym {
+        main.push("SegoeUISymbol".into());
+    }
+    f.families.insert(egui::FontFamily::Proportional, main.clone());
+    let mut strong = main.clone();
+    if semi {
+        strong.insert(0, "SegoeUISemibold".into());
+    }
+    f.families.insert(egui::FontFamily::Name("semibold".into()), strong);
+    if sym {
+        f.families.entry(egui::FontFamily::Monospace).or_default().push("SegoeUISymbol".into());
+    }
+    ctx.set_fonts(f);
+}
+
+/// The PC's parts as a tidy two-column table.
+pub fn pc_grid(ui: &mut egui::Ui, hw: &crate::hw::HardwareInfo, id: &str) {
+    let mut rows: Vec<(&str, String)> = vec![("Processor", format!("{}  ({} cores, {} threads)", hw.cpu_name, hw.cores, hw.threads))];
+    for g in &hw.gpus {
+        rows.push(("Graphics", format!("{}  {:.0} GB  (driver {})", g.name, g.vram_mb as f64 / 1024.0, g.driver)));
+    }
+    let speed = hw.ram.iter().map(|m| m.configured).max().unwrap_or(0);
+    let maker = hw.ram.first().map(|m| m.maker.trim().to_string()).unwrap_or_default();
+    rows.push(("Memory", format!("{:.0} GB  ({} of {} slots{}{})", hw.ram_total_gb, hw.ram.len(), hw.ram_slots, if speed > 0 { format!(", {speed} MT/s") } else { String::new() }, if maker.is_empty() || maker.eq_ignore_ascii_case("unknown") { String::new() } else { format!(", {maker}") })));
+    rows.push(("Motherboard", format!("{}  (BIOS {})", hw.board, hw.bios)));
+    rows.push(("Windows", format!("{}  build {}", hw.os, hw.os_build)));
+    for d in &hw.disks {
+        rows.push(("Disk", format!("{}  {:.0} GB  {}", d.model.trim(), d.size_gb, d.kind)));
+    }
+    if hw.sys_total_gb > 0.0 {
+        rows.push(("Free on system drive", format!("{:.0} GB of {:.0} GB on {}", hw.sys_free_gb, hw.sys_total_gb, hw.sys_drive)));
+    }
+    if !hw.power_plan.is_empty() {
+        rows.push(("Power plan", hw.power_plan.clone()));
+    }
+    egui::Grid::new(id).num_columns(2).spacing([18.0, 5.0]).show(ui, |ui| {
+        for (k, v) in rows {
+            ui.label(RichText::new(k).color(MUTED));
+            ui.label(v);
+            ui.end_row();
+        }
+    });
+}
+
+pub fn semibold(size: f32) -> egui::FontId {
+    egui::FontId::new(size, egui::FontFamily::Name("semibold".into()))
+}
+
 fn setup_style(ctx: &egui::Context) {
+    setup_fonts(ctx);
     let mut v = egui::Visuals::dark();
     v.panel_fill = BG;
     v.window_fill = CARD;
@@ -610,8 +716,9 @@ fn setup_style(ctx: &egui::Context) {
         if let Some(f) = s.text_styles.get_mut(&egui::TextStyle::Button) {
             f.size = 14.0;
         }
-        if let Some(f) = s.text_styles.get_mut(&egui::TextStyle::Heading) {
-            f.size = 22.0;
+        s.text_styles.insert(egui::TextStyle::Heading, semibold(24.0));
+        if let Some(f) = s.text_styles.get_mut(&egui::TextStyle::Small) {
+            f.size = 11.5;
         }
     });
 }
@@ -706,8 +813,9 @@ impl eframe::App for App {
                 }
                 let selected = self.page == *p;
                 let icon = NAV_ICONS.iter().find(|(n, _)| n == name).map(|x| x.1).unwrap_or("");
-                let txt = if *p == Page::GameBoost && crate::game::active() { format!("{icon}  {name}  ●") } else { format!("{icon}  {name}") };
-                let r = ui.add_sized([186.0, 28.0], egui::Button::selectable(selected, RichText::new(txt).color(if selected { ACCENT } else { Color32::from_gray(215) })));
+                let col = if selected { ACCENT } else { Color32::from_gray(215) };
+                let badge = if *p == Page::GameBoost && crate::game::active() { RichText::new("● ON").size(11.0).color(GOOD) } else { RichText::new("") };
+                let r = ui.add(egui::Button::selectable(selected, RichText::new(format!("{icon}   {name}")).color(col)).right_text(badge).min_size(egui::vec2(186.0, 30.0)));
                 if r.clicked() {
                     self.page = *p;
                 }
@@ -790,7 +898,7 @@ pub fn page_head(ui: &mut egui::Ui, title: &str, sub: &str, help_key: &str) {
 pub fn run(update_note: Option<String>, minimized: bool) -> eframe::Result {
     let icon = egui::IconData { rgba: include_bytes!("../../assets/icon64.rgba").to_vec(), width: 64, height: 64 };
     let opts = eframe::NativeOptions {
-        viewport: egui::ViewportBuilder::default().with_title(core::NAME).with_inner_size([1240.0, 800.0]).with_min_inner_size([900.0, 600.0]).with_icon(icon),
+        viewport: egui::ViewportBuilder::default().with_title(core::NAME).with_inner_size(test_size().unwrap_or([1240.0, 800.0])).with_min_inner_size([900.0, 600.0]).with_icon(icon),
         ..Default::default()
     };
     eframe::run_native(core::NAME, opts, Box::new(move |cc| {

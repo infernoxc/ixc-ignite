@@ -375,9 +375,9 @@ struct CatDef {
 }
 
 const CATS: &[CatDef] = &[
-    CatDef { id: "rtss", name: "RivaTuner (RTSS)", what: "Your frame limiter and on-screen FPS/temperature display. It hooks into games to cap and time frames.", if_blocked: "Locked: blocking it would remove your frame cap and stats, so this app never does.", locked: true, procs: &["RTSS", "RTSSHooksLoader64"] },
-    CatDef { id: "obs", name: "OBS game capture", what: "Lets OBS record or stream a game with Game Capture.", if_blocked: "Locked: blocking it would make OBS Game Capture show a black screen.", locked: true, procs: &["obs64", "obs32"] },
-    CatDef { id: "steamshaders", name: "Steam shader cache (Fossilize)", what: "Steam records shaders so Vulkan games can prepare them ahead of time.", if_blocked: "Locked: blocking it brings back shader-compile stutter in Vulkan games.", locked: true, procs: &[] },
+    CatDef { id: "rtss", name: "RivaTuner (RTSS)", what: "Your frame limiter and on-screen FPS/temperature display. It hooks into games to cap and time frames.", if_blocked: "Blocking it would remove your frame cap and stats, so this app never does.", locked: true, procs: &["RTSS", "RTSSHooksLoader64"] },
+    CatDef { id: "obs", name: "OBS game capture", what: "Lets OBS record or stream a game with Game Capture.", if_blocked: "Blocking it would make OBS Game Capture show a black screen.", locked: true, procs: &["obs64", "obs32"] },
+    CatDef { id: "steamshaders", name: "Steam shader cache (Fossilize)", what: "Steam records shaders so Vulkan games can prepare them ahead of time.", if_blocked: "Blocking it brings back shader-compile stutter in Vulkan games.", locked: true, procs: &[] },
     CatDef { id: "steam", name: "Steam overlay", what: "Shift+Tab menu, Steam chat, screenshots, web browser and in-game purchases inside games.", if_blocked: "Shift+Tab, Steam's FPS counter, screenshots (F12) and purchases inside games stop working. Steam itself, friends list and downloads keep working.", locked: false, procs: &["GameOverlayUI"] },
     CatDef { id: "discord", name: "Discord overlay", what: "Voice bubbles and message pop-ups drawn inside games.", if_blocked: "You no longer see who is talking inside the game. Voice chat, messages and streaming in Discord keep working.", locked: false, procs: &[] },
     CatDef { id: "epic", name: "Epic Games overlay", what: "The Epic friends and purchase menu inside games.", if_blocked: "Epic's in-game friends list, invites and purchases stop. Fortnite and other games still start and play.", locked: false, procs: &[] },
@@ -387,7 +387,7 @@ const CATS: &[CatDef] = &[
     CatDef { id: "overwolf", name: "Overwolf", what: "Overwolf apps drawn inside games.", if_blocked: "Overwolf apps stop showing inside games.", locked: false, procs: &["Overwolf"] },
     CatDef { id: "medal", name: "Medal clip recorder", what: "Records clips from games.", if_blocked: "Medal may not record games while blocked.", locked: false, procs: &["Medal"] },
     CatDef { id: "rockstar", name: "Rockstar overlay", what: "The Rockstar Launcher in-game menu.", if_blocked: "The Rockstar in-game menu stops.", locked: false, procs: &[] },
-    CatDef { id: "driver", name: "Graphics driver add-ons", what: "Layers installed by your AMD, NVIDIA or Intel driver.", if_blocked: "Locked: they are part of the driver.", locked: true, procs: &[] },
+    CatDef { id: "driver", name: "Graphics driver add-ons", what: "Layers installed by your AMD, NVIDIA or Intel driver.", if_blocked: "they are part of the graphics driver.", locked: true, procs: &[] },
     CatDef { id: "other", name: "Other add-ons", what: "Add-ons this app does not recognise.", if_blocked: "Left alone: this app does not know what they belong to.", locked: true, procs: &[] },
 ];
 
