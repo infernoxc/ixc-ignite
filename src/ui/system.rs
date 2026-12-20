@@ -1118,7 +1118,7 @@ impl SettingsPage {
                 "It never turns off Defender, Firewall, UAC, Windows security features or anti-cheat.",
                 "It never overclocks, flashes firmware or installs drivers by itself.",
                 "Every change saves the original value first, and every option has a Reset.",
-                "A Windows restore point is made before the first change of each session.",
+                "Before the first tuning change of a session it offers a Windows restore point (you choose: ask, always or never). Cleaning, Game Boost and installs never make one.",
                 "It sends nothing about you anywhere. The only network calls are GitHub (app updates), winget (apps you choose) and the DNS test.",
             ] {
                 ui.label(format!("•  {l}"));

@@ -392,7 +392,7 @@ pub fn status_line(ui: &mut egui::Ui, msg: &str) {
 }
 
 pub fn gauge(ui: &mut egui::Ui, label: &str, value: f32, text: &str) {
-    ui.vertical(|ui| {
+    ui.allocate_ui_with_layout(egui::vec2(150.0, 70.0), egui::Layout::top_down(egui::Align::Min), |ui| {
         ui.set_width(150.0);
         ui.label(RichText::new(label).color(MUTED));
         ui.label(RichText::new(text).font(semibold(22.0)));
