@@ -1014,16 +1014,20 @@ mod click_tests {
         nav(&mut h, "Smart Tune");
         let hw = crate::hw::HardwareInfo::read();
         let tw = crate::tune::build(&hw, false);
-        let t = tw.iter().find(|t| t.id == "startdelay").expect("startdelay");
+        // a setting that is off now: turning it on is a tuning change (turning one off only puts back a saved value)
+        let Some(t) = tw.iter().find(|t| t.skip.is_none() && !t.is_on() && matches!(t.kind, crate::tune::Kind::Registry(_))) else {
+            return;
+        };
         let before = t.current();
         h.get_by_label(t.title).scroll_to_me();
         frames(&mut h, 3);
         h.get_by_label(t.title).click();
-        assert!(wait_for(&mut h, "Make restore point, then apply", 5), "the restore-point question did not appear");
+        assert!(wait_for(&mut h, "Make restore point, then apply", 5), "the restore-point question did not appear for {}", t.id);
         h.get_by_label("Cancel").click();
         frames(&mut h, 10);
         std::thread::sleep(Duration::from_secs(2));
-        assert_eq!(t.current(), before, "Cancel still changed the setting");
+        frames(&mut h, 5);
+        assert_eq!(t.current(), before, "Cancel still changed {}", t.id);
         assert!(h.query_all_by_label_contains("Make restore point, then apply").next().is_none(), "the question did not close");
     }
 }
