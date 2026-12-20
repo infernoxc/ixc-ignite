@@ -1,4 +1,8 @@
-## IXC Ignite 2.0.0
+## IXC Ignite 2.0.1
+
+**Fixed in 2.0.1:** updating from 1.x now also removes the old *IXC PC Ready* icon from your own Desktop and Start Menu (2.0.0 only removed the shared ones).
+
+### What 2.0 brings
 
 **IXC PC Ready is now IXC Ignite**, rebuilt from scratch in Rust: one fast native program, about 0.1% CPU and 110 MB RAM while open.
 

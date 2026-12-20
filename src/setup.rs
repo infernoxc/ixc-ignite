@@ -44,6 +44,11 @@ fn common_programs() -> PathBuf {
     PathBuf::from(std::env::var("ProgramData").unwrap_or_else(|_| r"C:\ProgramData".into())).join(r"Microsoft\Windows\Start Menu\Programs")
 }
 
+/// The signed-in user's own folder (Desktop, Programs ...), wherever Windows keeps it (it can be redirected).
+fn user_folder(name: &str) -> Option<PathBuf> {
+    reg::read_string(reg::Hive::Hkcu, r"Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders", name).filter(|p| !p.is_empty()).map(PathBuf::from)
+}
+
 pub fn refresh_version() {
     if is_installed_copy() && reg::read_string(reg::Hive::Hklm, UNINSTALL_KEY, "DisplayVersion").as_deref() != Some(VERSION) {
         let _ = reg::write(reg::Hive::Hklm, UNINSTALL_KEY, "DisplayVersion", &reg::Val::Str(VERSION.into()));
@@ -123,6 +128,12 @@ pub fn remove_old_install() {
     }
     let _ = std::fs::remove_file(common_desktop().join(OLD_LINK));
     let _ = std::fs::remove_file(common_programs().join(OLD_LINK));
+    // 1.x could also leave its icon on the user's own Desktop or Start Menu
+    for f in ["Desktop", "Programs"] {
+        if let Some(d) = user_folder(f) {
+            let _ = std::fs::remove_file(d.join(OLD_LINK));
+        }
+    }
     let _ = reg::delete_key(reg::Hive::Hklm, OLD_UNINSTALL_KEY);
     let old = old_install_dir();
     if old.exists() {

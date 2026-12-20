@@ -1,6 +1,6 @@
 [package]
 name = "ixc-pc-ready"
-version = "2.0.0"
+version = "2.0.1"
 edition = "2024"
 description = "IXC Ignite - game boost, tuning and cleanup for Windows gamers"
 authors = ["InFerNoxC"]

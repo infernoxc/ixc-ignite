@@ -15,7 +15,7 @@ Made by [InFerNoxC](https://github.com/infernoxc). Formerly *IXC PC Ready*.
 
 ## Install in 3 steps
 
-1. Press **Download** above. You get one file, **`IXC-Ignite.exe`** (about 8 MB, nothing else needed).
+1. Press **Download** above. You get one file, **`IXC-Ignite.exe`** (about 14 MB, nothing else needed).
 2. Double-click it and click **Yes** when Windows asks for permission.
 3. Click **Yes** on the install question. It goes to `C:\Program Files\InFerNoxC\IXC Ignite` with a Desktop and Start Menu icon.
 
