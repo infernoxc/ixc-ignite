@@ -143,3 +143,79 @@ pub fn run_functional() -> (String, usize) {
     let r = format!("{} {} functional test: {} passed, {} failed\r\n{}", core::NAME, core::VERSION, t.passes, t.fails, t.out);
     (r, t.fails)
 }
+
+/// `--cleanmachine`: for a throw-away test machine only (needs IXC_CLEAN_MACHINE=1).
+/// Turns on every Smart Tune setting, disables every listed service and changes every taskbar item,
+/// then resets them all, and checks that Windows holds exactly the values it had before.
+pub fn run_clean_machine() -> (String, usize) {
+    let mut t = T::new();
+    if std::env::var("IXC_CLEAN_MACHINE").ok().as_deref() != Some("1") {
+        t.check("guard", false, "This test changes Windows. It only runs with IXC_CLEAN_MACHINE=1 on a throw-away machine.");
+        let r = t.out.clone();
+        return (r, t.fails);
+    }
+    let hw = crate::hw::HardwareInfo::read();
+    let tw = crate::tune::build(&hw, crate::tune::is_laptop());
+    let snap = |tw: &[crate::tune::Tweak]| -> Vec<(String, Option<reg::Val>)> { tw.iter().flat_map(|x| x.entries().iter().map(|e| (format!("{} {}", x.id, e.path()), e.read()))).collect() };
+    let plan_before = crate::tune::active_plan().0;
+    let reg_before = snap(&tw);
+    let svc_before: Vec<(String, i64, bool)> = crate::debloat::catalog().into_iter().map(|s| (s.def.name.to_string(), s.start, s.delayed)).collect();
+    let tb_before: Vec<(String, i64)> = crate::taskbar::ITEMS.iter().filter(|i| crate::taskbar::supported(i)).map(|i| (i.id.to_string(), crate::taskbar::current(i))).collect();
+
+    // apply
+    let (mut applied, mut stuck) = (0, 0);
+    for x in tw.iter().filter(|x| x.skip.is_none() && !x.is_on()) {
+        applied += 1;
+        match crate::tune::apply_one(x, "clean-machine test") {
+            Ok(true) => stuck += 1,
+            Ok(false) => t.check(&format!("tune {} sticks", x.id), true, "Windows changed it back (informational)"),
+            Err(e) => t.check(&format!("tune {} applies", x.id), false, e),
+        }
+    }
+    t.check("Smart Tune: settings turned on", applied == 0 || stuck > 0, format!("{stuck} of {applied} held"));
+    let mut svc_n = 0;
+    for s in crate::debloat::catalog().into_iter().filter(|s| s.exists && s.start != 4) {
+        if crate::debloat::disable(&s).is_ok() {
+            svc_n += 1;
+        }
+    }
+    t.check("services disabled", true, format!("{svc_n} service(s)"));
+    let mut tb_n = 0;
+    for i in crate::taskbar::ITEMS.iter().filter(|i| crate::taskbar::supported(i) && !i.auto_hide) {
+        let cur = crate::taskbar::current(i);
+        if let Some(v) = i.values.iter().find(|v| **v != cur) {
+            if crate::taskbar::set(i, *v).is_ok() {
+                tb_n += 1;
+            }
+        }
+    }
+    t.check("taskbar items changed", true, format!("{tb_n} item(s)"));
+
+    // reset everything the same way the app's Reset buttons do
+    let mut reverted = 0;
+    for x in &tw {
+        match crate::tune::revert_one(x, "clean-machine test") {
+            Ok(true) => reverted += 1,
+            Ok(false) => {}
+            Err(e) => t.check(&format!("tune {} reverts", x.id), false, e),
+        }
+    }
+    t.check("Smart Tune: settings reset", true, format!("{reverted} reset"));
+    t.check("services restored", true, format!("{} put back", crate::debloat::restore_all()));
+    t.check("taskbar reset", true, format!("{} put back", crate::taskbar::reset_all()));
+
+    // compare
+    let reg_after = snap(&tw);
+    let diff: Vec<String> = reg_before.iter().zip(reg_after.iter()).filter(|(a, b)| a.1 != b.1).map(|(a, b)| format!("{}: {:?} -> {:?}", a.0, a.1, b.1)).collect();
+    t.check("registry identical to before", diff.is_empty(), if diff.is_empty() { format!("{} values compared", reg_before.len()) } else { diff.join(" | ") });
+    let svc_after: Vec<(String, i64, bool)> = crate::debloat::catalog().into_iter().map(|s| (s.def.name.to_string(), s.start, s.delayed)).collect();
+    let sd: Vec<String> = svc_before.iter().zip(svc_after.iter()).filter(|(a, b)| a != b).map(|(a, b)| format!("{} {}->{}", a.0, a.1, b.1)).collect();
+    t.check("services identical to before", sd.is_empty(), if sd.is_empty() { format!("{} services compared", svc_before.len()) } else { sd.join(", ") });
+    let tb_after: Vec<(String, i64)> = crate::taskbar::ITEMS.iter().filter(|i| crate::taskbar::supported(i)).map(|i| (i.id.to_string(), crate::taskbar::current(i))).collect();
+    let td: Vec<String> = tb_before.iter().zip(tb_after.iter()).filter(|(a, b)| a != b).map(|(a, b)| format!("{} {}->{}", a.0, a.1, b.1)).collect();
+    t.check("taskbar identical to before", td.is_empty(), if td.is_empty() { format!("{} items compared", tb_before.len()) } else { td.join(", ") });
+    let plan_after = crate::tune::active_plan().0;
+    t.check("power plan identical to before", plan_before == plan_after, format!("{plan_before} / {plan_after}"));
+    let r = format!("{}\r\nRESULT  {} passed, {} failed\r\n", t.out, t.passes, t.fails);
+    (r, t.fails)
+}

@@ -1,11 +1,13 @@
 name: Build and test
 
-# Compiles the app and tests it on a clean, throw-away Windows machine.
-# Releases are published by the maintainer with the single IXC-PC-Ready.exe.
+# Builds IXC Ignite (Rust) and tests it twice on clean, throw-away Windows machines:
+# unit tests, the read-only self-test, the sandbox functional test (3 rounds),
+# the clean-machine test (apply every change, reset it, compare Windows before and after)
+# and the interface screenshot run.
 
 on:
   push:
-    branches: [main, 'release-*']
+    branches: [main, rust, 'release-*']
   pull_request:
   workflow_dispatch:
 
@@ -16,62 +18,68 @@ jobs:
       fail-fast: false
       matrix:
         run: [1, 2]
+    env:
+      IXC_CLEAN_MACHINE: '1'
     steps:
       - uses: actions/checkout@v4
 
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Unit tests
+        run: cargo test --release
+
       - name: Build
-        shell: powershell
-        run: powershell -NoProfile -ExecutionPolicy Bypass -File build\build.ps1 -NoTest
+        run: cargo build --release
 
-      - name: Show build log and verify output
-        shell: powershell
-        run: |
-          Get-Content build\build-log.txt
-          if (-not (Test-Path build\out\IXC-PC-Ready.exe)) { throw 'Build failed' }
-
-      - name: Build the clean-machine test (not part of the release)
-        shell: powershell
-        run: |
-          # csc wants /target and /out before the first source file
-          $args2 = @('/target:exe', '/main:InfernoXC.CleanMachineTest', '/out:"build\out\CleanMachineTest.exe"')
-          $args2 += Get-Content build\out\build.rsp | Where-Object { $_ -notmatch '^/(out|target|win32manifest|win32icon):' }
-          $args2 += '"tests\CleanMachineTest.cs"'
-          [IO.File]::WriteAllLines("$PWD\build\out\test.rsp", [string[]]$args2)
-          & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" '@build\out\test.rsp'
-          if (-not (Test-Path build\out\CleanMachineTest.exe)) { throw 'Test build failed' }
-
-      - name: Apply every change, reset it, compare Windows before and after
-        shell: powershell
-        timeout-minutes: 15
-        run: |
-          & build\out\CleanMachineTest.exe
-          $code = $LASTEXITCODE
-          $lines = Get-Content clean-machine.txt | Where-Object { $_ -match '^(FAIL|SKIP|RESULT|Machine)' }
-          Write-Host ("::notice title=Clean machine::" + (($lines -join '%0A') -replace "`r", ''))
-          if ($code -ne 0) { throw "Clean-machine test failed" }
-
-      - name: App self-test and functional test
+      - name: Self-test (read only)
         if: always()
         shell: powershell
+        timeout-minutes: 10
+        run: |
+          $p = Start-Process target\release\IXC-Ignite.exe '--portable --selftest' -PassThru -Wait
+          $f = Get-ChildItem -Recurse -Filter selftest-result.txt -Path $PWD, C:\ProgramData\InFerNoxC -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($f) { Get-Content $f.FullName }
+          # cloud machines have no graphics card, so the self-test is informational here
+
+      - name: Functional test, three rounds
+        shell: powershell
         timeout-minutes: 15
         run: |
-          $exe = "$PWD\build\out\IXC-PC-Ready.exe"
-          $s = Start-Process $exe '--selftest' -PassThru
-          if (-not $s.WaitForExit(480000)) { $s.Kill(); Write-Host '::error title=Self test::did not finish' }
-          $f = Start-Process $exe '--functest' -PassThru
-          if (-not $f.WaitForExit(420000)) { $f.Kill(); Write-Host '::error title=Functional test::did not finish' }
-          $r = Get-Content build\out\functest.txt | Where-Object { $_ -match '^(FAIL|RESULT)' }
-          Write-Host ("::notice title=Functional test::" + ($r -join '%0A'))
-          $pages = @(Get-ChildItem build\out\selftest\page-*.png -ErrorAction SilentlyContinue).Count
-          Write-Host "::notice title=Self test::$pages pages drawn, exit $($s.ExitCode)"
-          if ($r -match '^FAIL') { throw 'Functional test failed' }
+          foreach ($i in 1..3) {
+            $p = Start-Process target\release\IXC-Ignite.exe '--portable --functest' -PassThru -Wait
+            $f = Get-ChildItem -Recurse -Filter functest-result.txt -Path $PWD, C:\ProgramData\InFerNoxC -ErrorAction SilentlyContinue | Select-Object -First 1
+            Get-Content $f.FullName
+            if ($p.ExitCode -ne 0) { throw "Functional test failed in round $i" }
+          }
+
+      - name: Clean-machine test, twice
+        shell: powershell
+        timeout-minutes: 20
+        run: |
+          foreach ($i in 1..2) {
+            $p = Start-Process target\release\IXC-Ignite.exe '--portable --cleanmachine' -PassThru -Wait
+            $f = Get-ChildItem -Recurse -Filter cleanmachine-result.txt -Path $PWD, C:\ProgramData\InFerNoxC -ErrorAction SilentlyContinue | Select-Object -First 1
+            Get-Content $f.FullName
+            if ($p.ExitCode -ne 0) { throw "Clean-machine test failed in round $i" }
+          }
+
+      - name: Checksum
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item target\release\IXC-Ignite.exe dist\
+          $h = (Get-FileHash dist\IXC-Ignite.exe -Algorithm SHA256).Hash.ToLower()
+          Set-Content dist\IXC-Ignite.exe.sha256 "$h  IXC-Ignite.exe" -Encoding ascii
+          Get-Content dist\IXC-Ignite.exe.sha256
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: IXC-PC-Ready-run${{ matrix.run }}
+          name: IXC-Ignite-run${{ matrix.run }}
           path: |
-            dist/IXC-PC-Ready.exe*
-            clean-machine.txt
-            build/out/functest.txt
-            build/out/selftest/
+            dist/
+            **/selftest-result.txt
+            **/functest-result.txt
+            **/cleanmachine-result.txt

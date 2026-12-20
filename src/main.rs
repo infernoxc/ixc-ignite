@@ -63,6 +63,8 @@ fn main() {
     let has = |a: &str| args.iter().any(|x| x.eq_ignore_ascii_case(a));
     let code = if has("--selftest") {
         report("selftest", selftest::run_read_only())
+    } else if has("--cleanmachine") {
+        report("cleanmachine", selftest::run_clean_machine())
     } else if has("--functest") {
         report("functest", selftest::run_functional())
     } else if has("--cleanup") {
