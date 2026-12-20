@@ -930,3 +930,90 @@ pub fn run(update_note: Option<String>, minimized: bool) -> eframe::Result {
         Ok(Box::new(App::new(cc, update_note)))
     }))
 }
+
+/// Clicks through the real window without a screen: every navigation button, at three window sizes
+/// (normal, snapped to half a 1080p screen, and the smallest allowed), plus the safe buttons.
+/// Nothing here changes Windows: the one tuning switch it flips is cancelled at the restore-point question.
+#[cfg(all(test, windows))]
+mod click_tests {
+    use super::*;
+    use egui_kittest::Harness;
+    use egui_kittest::kittest::Queryable;
+
+    fn frames(h: &mut Harness<'_, App>, n: usize) {
+        for _ in 0..n {
+            h.step();
+            std::thread::sleep(Duration::from_millis(15));
+        }
+    }
+
+    fn nav(h: &mut Harness<'_, App>, name: &str) {
+        let label = format!("   {name}");
+        let node = h.query_all_by_label_contains(&label).next().unwrap_or_else(|| panic!("no navigation button for {name}"));
+        node.click();
+        frames(h, 4);
+    }
+
+    fn wait_for(h: &mut Harness<'_, App>, text: &str, secs: u64) -> bool {
+        let t = Instant::now();
+        while t.elapsed() < Duration::from_secs(secs) {
+            frames(h, 5);
+            if h.query_by_label_contains(text).is_some() {
+                return true;
+            }
+        }
+        false
+    }
+
+    #[test]
+    fn every_page_and_safe_button_works_at_every_window_size() {
+        let mut h = Harness::builder().with_size(egui::vec2(1240.0, 800.0)).build_eframe(|cc| App::new(cc, None));
+        frames(&mut h, 10);
+        for size in [egui::vec2(1240.0, 800.0), egui::vec2(960.0, 1000.0), egui::vec2(900.0, 600.0), egui::vec2(1920.0, 1040.0)] {
+            h.set_size(size);
+            for (page, name, _) in NAV {
+                nav(&mut h, name);
+                assert_eq!(h.state().page, *page, "clicking {name} at {size:?} did not open it");
+            }
+        }
+
+        // Clean: Scan sizes is read only
+        nav(&mut h, "Clean & Optimize");
+        h.get_by_label("Scan sizes").click();
+        assert!(wait_for(&mut h, "MB", 120) || wait_for(&mut h, "GB", 5), "Scan sizes showed no sizes");
+
+        // Processes: sorting
+        nav(&mut h, "Processes");
+        for s in ["GPU", "Memory", "Video memory", "Name", "CPU"] {
+            h.query_all_by_label(s).next().expect("sort button").click();
+            frames(&mut h, 3);
+        }
+
+        // Debloat: tabs
+        nav(&mut h, "Debloat");
+        h.get_by_label("Services").click();
+        frames(&mut h, 3);
+        h.get_by_label("Windows apps").click();
+        frames(&mut h, 3);
+
+        // Settings: update check reaches GitHub
+        nav(&mut h, "Settings & About");
+        h.get_by_label("Check for updates").click();
+        assert!(wait_for(&mut h, "1.3.0", 60) || wait_for(&mut h, "up to date", 5) || wait_for(&mut h, "newest", 5), "update check gave no answer");
+
+        // Smart Tune: a tuning change must ask about a restore point first, and Cancel must change nothing
+        crate::safety::set_mode("ask");
+        nav(&mut h, "Smart Tune");
+        let hw = crate::hw::HardwareInfo::read();
+        let tw = crate::tune::build(&hw, false);
+        let t = tw.iter().find(|t| t.id == "startdelay").expect("startdelay");
+        let before = t.current();
+        h.get_by_label(t.title).click();
+        assert!(wait_for(&mut h, "Make restore point, then apply", 5), "the restore-point question did not appear");
+        h.get_by_label("Cancel").click();
+        frames(&mut h, 10);
+        std::thread::sleep(Duration::from_secs(2));
+        assert_eq!(t.current(), before, "Cancel still changed the setting");
+        assert!(h.query_by_label_contains("Make restore point, then apply").is_none(), "the question did not close");
+    }
+}

@@ -63,3 +63,6 @@ lto = "thin"
 codegen-units = 4
 strip = true
 panic = "unwind"
+
+[target.'cfg(windows)'.dev-dependencies]
+egui_kittest = { version = "0.38.1", features = ["eframe"] }
