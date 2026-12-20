@@ -6,15 +6,25 @@ use std::sync::atomic::{AtomicBool, Ordering};
 /// A restore point exists for this run, or the person chose to go on without one.
 static DONE: AtomicBool = AtomicBool::new(false);
 
+/// "ask" (default): offer a restore point before the first tuning change of a session; "always"; "never".
+/// Only tuning changes (Smart Tune, profiles, services, startup, debloat, page file, DNS) use it:
+/// cleaning, Game Boost sessions, overlays, taskbar and app installs never do.
+pub fn mode() -> String {
+    let m = Settings::get("restore_mode", "");
+    if m.is_empty() {
+        return if Settings::get_bool("restore_auto", true) { "ask".into() } else { "never".into() };
+    }
+    m
+}
+pub fn set_mode(m: &str) {
+    Settings::set("restore_mode", m);
+}
 pub fn auto() -> bool {
-    Settings::get_bool("restore_auto", true)
+    mode() != "never"
 }
-pub fn set_auto(v: bool) {
-    Settings::set_bool("restore_auto", v);
-}
-/// True when a change may go ahead without asking for a restore point first.
+/// True when a tuning change may go ahead without a restore-point step first.
 pub fn ready() -> bool {
-    DONE.load(Ordering::SeqCst) || !auto()
+    DONE.load(Ordering::SeqCst) || mode() == "never"
 }
 pub fn mark_done() {
     DONE.store(true, Ordering::SeqCst);

@@ -172,7 +172,7 @@ impl Debloat {
                 if ui.add_enabled(!chosen.is_empty(), egui::Button::new(RichText::new(format!("Remove {} selected", chosen.len())).color(ACCENT))).clicked() {
                     let names = chosen.iter().map(|a| a.title.clone()).collect::<Vec<_>>().join(", ");
                     let c2 = chosen.clone();
-                    sh.confirm("Remove these apps?", format!("{names}\n\nThey are removed for your account. You can reinstall any of them free from the Microsoft Store."), move || {
+                    sh.confirm_tune("Remove these apps?", format!("{names}\n\nThey are removed for your account. You can reinstall any of them free from the Microsoft Store."), move || {
                         let (mut ok, mut errs) = (0, vec![]);
                         for a in &c2 {
                             match crate::debloat::remove(a) {
@@ -242,7 +242,7 @@ impl Debloat {
                         if ui.checkbox(&mut off, RichText::new(s.def.title).strong()).changed() {
                             let x = s.clone();
                             if off {
-                                sh.change(s.def.title, move || crate::debloat::disable(&x).map(|_| format!("{} disabled.", x.def.title)).unwrap_or_else(|e| e));
+                                sh.tune(s.def.title, move || crate::debloat::disable(&x).map(|_| format!("{} disabled.", x.def.title)).unwrap_or_else(|e| e));
                             } else {
                                 sh.change(s.def.title, move || crate::debloat::restore(&x).map(|_| format!("{} restored.", x.def.title)).unwrap_or_else(|e| e));
                             }
@@ -304,7 +304,7 @@ impl Startup {
                         let r = ui.add_enabled(!s.protected, egui::Checkbox::new(&mut on, RichText::new(&s.name).strong()));
                         if r.changed() {
                             let mut x = s.clone();
-                            sh.change(s.name.clone(), move || crate::startup::set_enabled(&mut x, on).map(|_| format!("{}: {}.", x.name, if on { "starts with Windows" } else { "no longer starts by itself" })).unwrap_or_else(|e| format!("{}: {e}", x.name)));
+                            sh.tune(s.name.clone(), move || crate::startup::set_enabled(&mut x, on).map(|_| format!("{}: {}.", x.name, if on { "starts with Windows" } else { "no longer starts by itself" })).unwrap_or_else(|e| format!("{}: {e}", x.name)));
                         }
                         if s.protected {
                             chip(ui, "locked", MUTED);
@@ -992,10 +992,16 @@ impl SettingsPage {
         });
         section(ui, "Restore points", "Before the first change in each session the app makes a Windows restore point. It covers Windows settings, not your documents.");
         card(ui, |ui| {
-            let mut a = crate::safety::auto();
-            if ui.checkbox(&mut a, "Restore point before changes").changed() {
-                crate::safety::set_auto(a);
-            }
+            ui.horizontal(|ui| {
+                ui.label("Before the first tuning change of a session:");
+                let cur = crate::safety::mode();
+                for (m, t) in [("ask", "Ask me"), ("always", "Always make one"), ("never", "Never")] {
+                    if ui.selectable_label(cur == m, t).clicked() {
+                        crate::safety::set_mode(m);
+                    }
+                }
+            });
+            ui.label(RichText::new("Only tuning (Smart Tune, App Profiles, Debloat, Startup, page file, DNS) uses restore points. Cleaning, Game Boost, overlays, the taskbar and app installs never do.").color(MUTED).size(11.5));
             help_box(ui, "set.restoreauto");
             ui.horizontal_wrapped(|ui| {
                 if ui.add_enabled(!self.rp.busy(), egui::Button::new("Create restore point now")).clicked() {

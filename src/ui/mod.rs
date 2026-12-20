@@ -100,7 +100,8 @@ pub struct Shared {
     queued: Vec<(String, Action)>,
     making: Bg<Result<String, String>>,
     ask: Option<String>,
-    confirm: Option<(String, String, Action)>,
+    confirm: Option<(String, String, Action, bool)>,
+    offer: bool,
     pub goto: Option<Page>,
 }
 
@@ -125,22 +126,42 @@ impl Shared {
         self.running.lock().map(|n| *n > 0).unwrap_or(false) || self.making.busy()
     }
 
-    /// Runs a change on a background thread. The first change of the session makes a restore point first.
+    /// Runs a change on a background thread (no restore point: cleaning, Game Boost, overlays, taskbar, installs).
     pub fn change(&mut self, label: impl Into<String>, f: impl FnOnce() -> String + Send + 'static) {
+        self.run_now(label.into(), Box::new(f));
+    }
+
+    /// A tuning change: before the first one of the session, offers (or makes, if set to Always) a restore point.
+    pub fn tune(&mut self, label: impl Into<String>, f: impl FnOnce() -> String + Send + 'static) {
         let label = label.into();
         if crate::safety::ready() {
             self.run_now(label, Box::new(f));
+            return;
+        }
+        self.queued.push((label, Box::new(f)));
+        if self.making.busy() || self.ask.is_some() || self.offer {
+            return;
+        }
+        if crate::safety::mode() == "always" {
+            self.making.start(&self.ctx, || crate::safety::create_restore_point("IXC Ignite before tuning"));
         } else {
-            self.queued.push((label, Box::new(f)));
-            if !self.making.busy() && self.ask.is_none() {
-                self.making.start(&self.ctx, || crate::safety::create_restore_point("IXC Ignite before changes"));
-            }
+            self.offer = true;
+        }
+    }
+
+    fn run_queued(&mut self) {
+        for (l, f) in std::mem::take(&mut self.queued) {
+            self.run_now(l, f);
         }
     }
 
     /// Like `change`, but asks "are you sure?" first.
     pub fn confirm(&mut self, title: impl Into<String>, text: impl Into<String>, f: impl FnOnce() -> String + Send + 'static) {
-        self.confirm = Some((title.into(), text.into(), Box::new(f)));
+        self.confirm = Some((title.into(), text.into(), Box::new(f), false));
+    }
+    /// Like `tune`, but asks "are you sure?" first.
+    pub fn confirm_tune(&mut self, title: impl Into<String>, text: impl Into<String>, f: impl FnOnce() -> String + Send + 'static) {
+        self.confirm = Some((title.into(), text.into(), Box::new(f), true));
     }
 
     fn run_now(&mut self, label: String, f: Action) {
@@ -181,9 +202,7 @@ impl Shared {
             match self.making.val.take() {
                 Some(Ok(msg)) => {
                     self.toast(msg);
-                    for (l, f) in std::mem::take(&mut self.queued) {
-                        self.run_now(l, f);
-                    }
+                    self.run_queued();
                 }
                 Some(Err(e)) => self.ask = Some(e),
                 None => {}
@@ -192,6 +211,48 @@ impl Shared {
     }
 
     fn dialogs(&mut self, ctx: &egui::Context) {
+        if self.offer {
+            let mut pick: Option<u8> = None;
+            egui::Modal::new(egui::Id::unique("offer_rp")).show(ctx, |ui| {
+                ui.set_width(470.0);
+                ui.heading("Make a restore point first?");
+                ui.label("You are about to change Windows settings. A restore point lets you roll the whole PC back from Windows Recovery if anything ever goes wrong. It takes up to a minute. This is asked once per session, only before tuning (never for cleaning, Game Boost, overlays or installs).");
+                ui.label(RichText::new("Every option also keeps its original value, so the Reset buttons work either way.").color(MUTED));
+                ui.add_space(6.0);
+                ui.horizontal_wrapped(|ui| {
+                    if ui.button(RichText::new("Make restore point, then apply").color(ACCENT)).clicked() {
+                        pick = Some(1);
+                    }
+                    if ui.button("Apply without one").clicked() {
+                        pick = Some(2);
+                    }
+                    if ui.button("Cancel").clicked() {
+                        pick = Some(3);
+                    }
+                });
+                ui.add_space(4.0);
+                ui.horizontal(|ui| {
+                    ui.label(RichText::new("You can change this in Settings & About > Restore points.").color(MUTED).size(11.5));
+                });
+            });
+            match pick {
+                Some(1) => {
+                    self.offer = false;
+                    self.making.start(&self.ctx, || crate::safety::create_restore_point("IXC Ignite before tuning"));
+                }
+                Some(2) => {
+                    self.offer = false;
+                    crate::safety::mark_done();
+                    self.run_queued();
+                }
+                Some(3) => {
+                    self.offer = false;
+                    self.queued.clear();
+                    self.toast("Nothing was changed.");
+                }
+                _ => {}
+            }
+        }
         if self.making.busy() {
             egui::Modal::new(egui::Id::unique("making_rp")).show(ctx, |ui| {
                 ui.set_width(380.0);
@@ -222,9 +283,7 @@ impl Shared {
                 Some(true) => {
                     self.ask = None;
                     crate::safety::mark_done();
-                    for (l, f) in std::mem::take(&mut self.queued) {
-                        self.run_now(l, f);
-                    }
+                    self.run_queued();
                 }
                 Some(false) => {
                     self.ask = None;
@@ -253,8 +312,12 @@ impl Shared {
             });
             match answer {
                 Some(true) => {
-                    let (t, _, f) = self.confirm.take().unwrap();
-                    self.change(t, f);
+                    let (t, _, f, tune) = self.confirm.take().unwrap();
+                    if tune {
+                        self.tune(t, f);
+                    } else {
+                        self.change(t, f);
+                    }
                 }
                 Some(false) => self.confirm = None,
                 None => {}
@@ -354,6 +417,7 @@ pub fn spark(ui: &mut egui::Ui, data: &[f32], max: f32, color: Color32) {
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Page {
+    Setup,
     Dashboard,
     GameBoost,
     SmartTune,
@@ -372,6 +436,7 @@ pub enum Page {
 }
 
 const NAV: &[(Page, &str, &str)] = &[
+    (Page::Setup, "Quick Setup", "Start"),
     (Page::Dashboard, "Dashboard", "Play"),
     (Page::GameBoost, "Game Boost", "Play"),
     (Page::SmartTune, "Smart Tune", "Play"),
@@ -399,7 +464,7 @@ struct Shots {
 }
 
 fn save_bmp(path: &std::path::Path, img: &egui::ColorImage) {
-    let [w, h] = img.size();
+    let [w, h] = img.resolution();
     let row = (w * 3).div_ceil(4) * 4;
     let mut b = Vec::with_capacity(54 + row * h);
     let size = (54 + row * h) as u32;
@@ -423,11 +488,31 @@ fn save_bmp(path: &std::path::Path, img: &egui::ColorImage) {
     let _ = std::fs::write(path, b);
 }
 
+const NAV_ICONS: &[(&str, &str)] = &[
+    ("Quick Setup", "🚀"),
+    ("Dashboard", "🏠"),
+    ("Game Boost", "🎮"),
+    ("Smart Tune", "⚡"),
+    ("App Profiles", "📋"),
+    ("Game Overlays", "🖥"),
+    ("Processes", "📊"),
+    ("Clean & Optimize", "✨"),
+    ("Debloat", "🗑"),
+    ("Startup & Services", "🔌"),
+    ("Taskbar", "🔧"),
+    ("Crash Center", "💥"),
+    ("Install Apps", "📦"),
+    ("Updates", "🔄"),
+    ("Installed Apps", "🗂"),
+    ("Settings & About", "⚙"),
+];
+
 pub struct App {
     shots: Option<Shots>,
     pub sh: Shared,
     page: Page,
     last_sample: Instant,
+    p_setup: play::Setup,
     p_dash: play::Dash,
     p_boost: play::Boost,
     p_tune: play::Tune,
@@ -468,6 +553,7 @@ impl App {
             making: Bg::default(),
             ask: None,
             confirm: None,
+            offer: false,
             goto: None,
         };
         if let Some(n) = update_note {
@@ -481,8 +567,9 @@ impl App {
         App {
             shots,
             sh,
-            page: Page::Dashboard,
+            page: if Settings::get_bool("setup_done", false) { Page::Dashboard } else { Page::Setup },
             last_sample: Instant::now(),
+            p_setup: Default::default(),
             p_dash: Default::default(),
             p_boost: Default::default(),
             p_tune: Default::default(),
@@ -587,7 +674,7 @@ impl eframe::App for App {
                     core::log_info(format!("screenshot requested: {}", path.display()));
                     ctx.request_screenshot(move |img| {
                         save_bmp(&path, &img);
-                        core::log_info(format!("screenshot saved: {} {:?}", path.display(), img.size()));
+                        core::log_info(format!("screenshot saved: {} {:?}", path.display(), img.resolution()));
                         *flag.lock().unwrap() = false;
                         c.request_repaint();
                     });
@@ -615,7 +702,8 @@ impl eframe::App for App {
                     ui.label(RichText::new(g.to_uppercase()).size(10.5).color(MUTED));
                 }
                 let selected = self.page == *p;
-                let txt = if *p == Page::GameBoost && crate::game::active() { format!("{name}  ●") } else { name.to_string() };
+                let icon = NAV_ICONS.iter().find(|(n, _)| n == name).map(|x| x.1).unwrap_or("");
+                let txt = if *p == Page::GameBoost && crate::game::active() { format!("{icon}  {name}  ●") } else { format!("{icon}  {name}") };
                 let r = ui.add_sized([186.0, 28.0], egui::Button::selectable(selected, RichText::new(txt).color(if selected { ACCENT } else { Color32::from_gray(215) })));
                 if r.clicked() {
                     self.page = *p;
@@ -655,6 +743,7 @@ impl eframe::App for App {
             sa.show(ui, |ui| {
                 ui.set_max_width(1100.0);
                 match self.page {
+                    Page::Setup => self.p_setup.ui(ui, &mut self.sh),
                     Page::Dashboard => self.p_dash.ui(ui, &mut self.sh),
                     Page::GameBoost => self.p_boost.ui(ui, &mut self.sh),
                     Page::SmartTune => self.p_tune.ui(ui, &mut self.sh),

@@ -3,6 +3,137 @@
 use super::*;
 use crate::core::{Settings, mb};
 
+// ================================================================== Quick Setup
+
+pub struct Setup {
+    style: usize,
+    pick: [bool; 7],
+}
+
+impl Default for Setup {
+    fn default() -> Self {
+        Setup { style: 0, pick: [true, true, true, true, true, false, false] }
+    }
+}
+
+const STYLES: &[(&str, &str, &str)] = &[
+    ("Competitive", "Shooters and esports: lowest input lag and steadiest frame times.", "auto"),
+    ("Gaming and streaming", "Same, but OBS, Discord and your capture are always kept safe.", "streaming"),
+    ("Big open-world games", "More free RAM and fewer background tasks for heavy games.", "heavy"),
+    ("Laptop", "Speed when plugged in, without draining the battery.", "silent"),
+];
+
+const STEPS: &[(&str, &str)] = &[
+    ("Best optimize", "Turns on the proven Windows settings for this PC (Smart Tune). Each one is checked and can be switched back."),
+    ("Best settings for my games", "High priority, high-performance graphics card and network priority for every supported game found on this PC (anti-cheat-safe)."),
+    ("Block overlays I do not use", "Stops Steam, Discord, Epic and similar overlays loading into games. RivaTuner, OBS capture and the Steam shader cache are kept."),
+    ("Game Boost on its own", "Starts with Windows (minimised) and switches Game Boost on when a game starts, off when it closes."),
+    ("Weekly routine clean", "Every Sunday: temporary files, update caches and SSD TRIM. Never your files."),
+    ("Remove Windows apps most gamers never use", "News, Weather, Clipchamp, Solitaire and similar. Reinstall any of them free from the Store."),
+    ("Faster DNS if clearly faster", "Times the main DNS services and switches only if one is clearly faster than yours."),
+];
+
+impl Setup {
+    pub fn ui(&mut self, ui: &mut egui::Ui, sh: &mut Shared) {
+        page_head(ui, "Quick Setup", "Set this PC up for gaming in one go. Pick how you play, tick what you want, press Apply. Everything can be undone later from its own page.", "");
+        if let Some(hw) = &sh.hw {
+            card(ui, |ui| {
+                ui.label(RichText::new("Your PC").strong());
+                ui.label(RichText::new(hw.summary()).monospace().size(12.0));
+            });
+        }
+        section(ui, "1. How do you use this PC?", "");
+        ui.horizontal_wrapped(|ui| {
+            for (i, (t, d, _)) in STYLES.iter().enumerate() {
+                let r = ui.add_sized([230.0, 54.0], egui::Button::selectable(self.style == i, RichText::new(format!("{t}\n{d}")).size(12.5)));
+                if r.clicked() {
+                    self.style = i;
+                }
+            }
+        });
+        section(ui, "2. What should be set up?", "");
+        card(ui, |ui| {
+            for (i, (t, d)) in STEPS.iter().enumerate() {
+                ui.checkbox(&mut self.pick[i], RichText::new(*t).strong());
+                ui.label(RichText::new(*d).color(MUTED));
+                ui.add_space(3.0);
+            }
+        });
+        ui.add_space(8.0);
+        ui.horizontal(|ui| {
+            if ui.add_sized([200.0, 42.0], egui::Button::new(RichText::new("Apply").size(17.0).strong()).fill(ACCENT_DIM)).clicked() {
+                let pick = self.pick;
+                let mode = STYLES[self.style].2;
+                let laptop = self.style == 3 || sh.laptop();
+                let hw = sh.hw_or_default();
+                Settings::set("gm_mode", mode);
+                sh.tune("Quick Setup", move || quick_setup(&hw, laptop, pick));
+                Settings::set_bool("setup_done", true);
+            }
+            if ui.button("Skip for now").clicked() {
+                Settings::set_bool("setup_done", true);
+                sh.goto = Some(Page::Dashboard);
+            }
+        });
+    }
+}
+
+fn quick_setup(hw: &crate::hw::HardwareInfo, laptop: bool, pick: [bool; 7]) -> String {
+    let mut out = vec![];
+    if pick[0] {
+        out.push(best_optimize(hw, laptop));
+    }
+    if pick[1] {
+        let mut n = 0;
+        for (exe, _, paths) in installed_profiles() {
+            if crate::boost::best_for_game(&exe, &paths).is_empty() {
+                n += 1;
+            }
+        }
+        out.push(format!("Games: best settings for {n} game(s)."));
+    }
+    if pick[2] {
+        let mut n = 0;
+        for mut c in crate::overlays::categories().into_iter().filter(|c| !c.locked && !c.blocked()) {
+            if crate::overlays::set_category(&mut c, true).is_ok() {
+                n += 1;
+            }
+        }
+        out.push(format!("Overlays: {n} blocked (RivaTuner, OBS and the shader cache kept)."));
+    }
+    if pick[3] {
+        Settings::set_bool("gm_autostart", true);
+        Settings::set_bool("gm_auto", true);
+        out.push(match crate::setup::enable_autostart() {
+            Ok(_) => "Game Boost: starts by itself when a game starts.".into(),
+            Err(e) => format!("Start with Windows failed: {e}"),
+        });
+    }
+    if pick[4] {
+        out.push(crate::clean::set_schedule("Weekly").map(|_| "Routine clean: weekly.".to_string()).unwrap_or_else(|e| e));
+    }
+    if pick[5] {
+        match crate::debloat::scan() {
+            Ok(l) => {
+                let n = l.iter().filter(|a| a.recommended && crate::debloat::remove(a).is_ok()).count();
+                out.push(format!("Windows apps: {n} removed."));
+            }
+            Err(e) => out.push(e),
+        }
+    }
+    if pick[6] {
+        let mut l = crate::dns::choices(crate::dns::active_nic().as_ref());
+        for c in l.iter_mut() {
+            crate::dns::measure(c);
+        }
+        out.push(match crate::dns::better(&l) {
+            Some(b) => crate::dns::apply(&b.servers).map(|_| format!("DNS: switched to {} (clearly faster).", b.name)).unwrap_or_else(|e| e),
+            None => "DNS: yours is already as fast as the others, kept.".into(),
+        });
+    }
+    format!("Quick Setup finished.\n{}", out.join("\n"))
+}
+
 // ================================================================== Dashboard
 
 #[derive(Default)]
@@ -82,7 +213,7 @@ impl Dash {
                         if ui.button(RichText::new("Best optimize (one click)").size(16.0).color(ACCENT)).clicked() {
                             let hw = sh.hw_or_default();
                             let laptop = sh.laptop();
-                            sh.change("Best optimize", move || best_optimize(&hw, laptop));
+                            sh.tune("Best optimize", move || best_optimize(&hw, laptop));
                         }
                         help_box(ui, "btn.bestoptimize");
                         if ui.button(if crate::game::active() { "Game Boost is on: open it" } else { "Start Game Boost" }).clicked() {
@@ -269,7 +400,7 @@ impl Boost {
                 if ui.button("Turn it on now").clicked() {
                     let hw = sh.hw_or_default();
                     let laptop = sh.laptop();
-                    sh.change("Timer requests", move || {
+                    sh.tune("Timer requests", move || {
                         let t = crate::tune::build(&hw, laptop).into_iter().find(|t| t.id == "timer").unwrap();
                         match crate::tune::apply_one(&t, "Game Boost") {
                             Ok(true) => "Honour game timer requests is on (applies after a restart).".into(),
@@ -381,7 +512,7 @@ impl Boost {
                 ui.horizontal(|ui| {
                     if ui.button(RichText::new("Best settings for this game").color(ACCENT)).clicked() {
                         let (e, ps) = (exe.clone(), paths.clone());
-                        sh.change(format!("Best settings for {title}"), move || {
+                        sh.tune(format!("Best settings for {title}"), move || {
                             let errs = crate::boost::best_for_game(&e, &ps);
                             if errs.is_empty() { format!("{e}: best settings applied and checked.") } else { format!("{e}: {}", errs.join("; ")) }
                         });
@@ -459,7 +590,7 @@ impl Tune {
             ui.horizontal(|ui| {
                 if ui.add_sized([230.0, 40.0], egui::Button::new(RichText::new("Best optimize (one click)").size(16.0).strong()).fill(ACCENT_DIM)).clicked() {
                     let (h, l) = (hw.clone(), laptop);
-                    sh.change("Best optimize", move || best_optimize(&h, l));
+                    sh.tune("Best optimize", move || best_optimize(&h, l));
                 }
                 if ui.button("Revert all").clicked() {
                     let (h, l) = (hw.clone(), laptop);
@@ -485,7 +616,7 @@ impl Tune {
                     if clicked {
                         let (h, lap, ids) = (hw.clone(), laptop, l.ids);
                         let name = l.name;
-                        sh.change(format!("Level {name}"), move || {
+                        sh.tune(format!("Level {name}"), move || {
                             let (mut ok, mut bad) = (0, 0);
                             for t in crate::tune::build(&h, lap).into_iter().filter(|t| ids.contains(&t.id) && t.skip.is_none() && !t.is_on()) {
                                 match crate::tune::apply_one(&t, name) {
@@ -517,7 +648,7 @@ impl Tune {
                         if r.changed() {
                             let tt = t.clone();
                             if v {
-                                sh.change(t.title, move || match crate::tune::apply_one(&tt, "") {
+                                sh.tune(t.title, move || match crate::tune::apply_one(&tt, "") {
                                     Ok(true) => format!("{}: on and checked.{}", tt.title, if tt.restart { " Restart (or sign out) to finish." } else { "" }),
                                     Ok(false) => format!("{}: Windows or a policy changed it back.", tt.title),
                                     Err(e) => format!("{}: {e}", tt.title),
@@ -602,7 +733,7 @@ impl Tune {
                         if ui.button(format!("Use {}", b.name)).clicked() {
                             let s = b.servers.clone();
                             let n = b.name.clone();
-                            sh.change("DNS", move || crate::dns::apply(&s).map(|_| format!("Now using {n}.")).unwrap_or_else(|e| e));
+                            sh.tune("DNS", move || crate::dns::apply(&s).map(|_| format!("Now using {n}.")).unwrap_or_else(|e| e));
                         }
                     }
                 }
@@ -643,16 +774,16 @@ impl Tune {
             ui.horizontal_wrapped(|ui| {
                 if ui.button("Apply these sizes").clicked() {
                     match (self.pf_min.trim().parse::<i64>(), self.pf_max.trim().parse::<i64>()) {
-                        (Ok(lo), Ok(hi)) => sh.change("Virtual memory", move || crate::pagefile::save(lo, hi).unwrap_or_else(|e| e)),
+                        (Ok(lo), Ok(hi)) => sh.tune("Virtual memory", move || crate::pagefile::save(lo, hi).unwrap_or_else(|e| e)),
                         _ => self.msg = "Not applied. Type whole numbers in MB.".into(),
                     }
                 }
                 if ui.button(format!("Use recommended ({} / {})", row.min, row.max)).clicked() {
                     let (lo, hi) = (row.min as i64, row.max as i64);
-                    sh.change("Virtual memory", move || crate::pagefile::save(lo, hi).unwrap_or_else(|e| e));
+                    sh.tune("Virtual memory", move || crate::pagefile::save(lo, hi).unwrap_or_else(|e| e));
                 }
                 if ui.button("Let Windows manage").clicked() {
-                    sh.change("Virtual memory", || crate::pagefile::write(vec![crate::pagefile::MANAGED.into()]).unwrap_or_else(|e| e));
+                    sh.tune("Virtual memory", || crate::pagefile::write(vec![crate::pagefile::MANAGED.into()]).unwrap_or_else(|e| e));
                 }
                 if ui.button("Reset").clicked() {
                     sh.change("Virtual memory", || crate::pagefile::undo().map(|_| format!("Put back to {}. Restart to apply.", crate::pagefile::describe(&crate::pagefile::read()))).unwrap_or_else(|e| e));
@@ -754,7 +885,7 @@ impl Profiles {
         ui.horizontal(|ui| {
             if ui.button(RichText::new("Set up all my games").color(ACCENT)).clicked() {
                 let list = self.list.val.clone().unwrap_or_default();
-                sh.change("Set up all my games", move || {
+                sh.tune("Set up all my games", move || {
                     let mut n = 0;
                     let mut errs = vec![];
                     for e in list.iter().filter(|e| e.kind == "Game") {
@@ -772,7 +903,7 @@ impl Profiles {
             help_box(ui, "btn.setupgames");
             if ui.button("Recommended priorities").clicked() {
                 let list = self.list.val.clone().unwrap_or_default();
-                sh.change("Recommended priorities", move || {
+                sh.tune("Recommended priorities", move || {
                     let plan = crate::profiles::plan(&list);
                     let mut n = 0;
                     for a in &plan {
@@ -815,12 +946,12 @@ impl Profiles {
                     if !blocked {
                         if let Some(v) = combo(ui, format!("cpu{}", e.exe), e.st.cpu, crate::profiles::CPU_VALS, crate::profiles::CPU_TEXT) {
                             let x = e.clone();
-                            sh.change("CPU priority", move || err_or(crate::profiles::apply(&x, v, x.st.io, -1, false, true, false), &x.exe));
+                            sh.tune("CPU priority", move || err_or(crate::profiles::apply(&x, v, x.st.io, -1, false, true, false), &x.exe));
                         }
                         ui.label("Disk");
                         if let Some(v) = combo(ui, format!("io{}", e.exe), e.st.io, crate::profiles::IO_VALS, crate::profiles::IO_TEXT) {
                             let x = e.clone();
-                            sh.change("Disk priority", move || err_or(crate::profiles::apply(&x, x.st.cpu, v, -1, false, true, false), &x.exe));
+                            sh.tune("Disk priority", move || err_or(crate::profiles::apply(&x, x.st.cpu, v, -1, false, true, false), &x.exe));
                         }
                     } else {
                         ui.label(RichText::new("anti-cheat: not set").color(MUTED));
@@ -829,12 +960,12 @@ impl Profiles {
                         ui.label("Graphics");
                         if let Some(v) = combo(ui, format!("gpu{}", e.exe), e.st.gpu, crate::profiles::GPU_VALS, crate::profiles::GPU_TEXT) {
                             let x = e.clone();
-                            sh.change("Graphics", move || err_or(crate::profiles::apply(&x, -1, -1, v, x.st.fso, false, true), &x.exe));
+                            sh.tune("Graphics", move || err_or(crate::profiles::apply(&x, -1, -1, v, x.st.fso, false, true), &x.exe));
                         }
                         let mut fso = e.st.fso;
                         if ui.checkbox(&mut fso, "Fullscreen optimizations off").changed() {
                             let x = e.clone();
-                            sh.change("Fullscreen", move || err_or(crate::profiles::apply(&x, -1, -1, x.st.gpu, fso, false, true), &x.exe));
+                            sh.tune("Fullscreen", move || err_or(crate::profiles::apply(&x, -1, -1, x.st.gpu, fso, false, true), &x.exe));
                         }
                     }
                     if crate::profiles::has_backup(&e.exe) && ui.small_button("Reset").clicked() {
