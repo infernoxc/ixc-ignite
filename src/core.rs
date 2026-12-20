@@ -230,7 +230,8 @@ pub fn run(file: &str, args: &[&str], timeout_ms: u64) -> RunResult {
 /// Runs a PowerShell command (no profile, no window).
 pub fn powershell(script: &str, timeout_ms: u64) -> RunResult {
     // -EncodedCommand: no command-line quoting problems with quotes, backslashes or non-English text
-    let utf16: Vec<u8> = script.encode_utf16().flat_map(|c| c.to_le_bytes()).collect();
+    let full = format!("$ProgressPreference='SilentlyContinue'; [Console]::OutputEncoding=[Text.Encoding]::UTF8; $OutputEncoding=[Text.Encoding]::UTF8\n{script}");
+    let utf16: Vec<u8> = full.encode_utf16().flat_map(|c| c.to_le_bytes()).collect();
     run("powershell.exe", &["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-EncodedCommand", &base64(&utf16)], timeout_ms)
 }
 
