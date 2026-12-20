@@ -8,6 +8,7 @@ name: Build and test
 on:
   push:
     branches: [main, rust, 'release-*']
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
 
@@ -83,3 +84,41 @@ jobs:
             **/selftest-result.txt
             **/functest-result.txt
             **/cleanmachine-result.txt
+
+  # A version tag publishes the tested build as the latest release.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: IXC-Ignite-run1
+          path: art
+
+      - name: Prepare files
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force rel | Out-Null
+          $exe = Get-ChildItem art -Recurse -Filter IXC-Ignite.exe | Select-Object -First 1
+          Copy-Item $exe.FullName rel\IXC-Ignite.exe
+          Copy-Item $exe.FullName rel\IXC-PC-Ready.exe
+          $h = (Get-FileHash rel\IXC-Ignite.exe -Algorithm SHA256).Hash.ToLower()
+          Set-Content rel\IXC-Ignite.exe.sha256 "$h  IXC-Ignite.exe" -Encoding ascii
+          Set-Content rel\IXC-PC-Ready.exe.sha256 "$h  IXC-PC-Ready.exe" -Encoding ascii
+          $v = (& rel\IXC-Ignite.exe --version | Out-String).Trim()
+          Write-Host "version: $v  sha256: $h"
+          (Get-Content .github\release-notes.md -Raw) + "`nSHA-256: ``$h``" | Set-Content rel\notes.md -Encoding utf8
+
+      - name: Publish
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $ver = $tag.TrimStart('v')
+          gh release create $tag rel\IXC-Ignite.exe rel\IXC-Ignite.exe.sha256 rel\IXC-PC-Ready.exe rel\IXC-PC-Ready.exe.sha256 --title "IXC Ignite $ver" --notes-file rel\notes.md --latest
