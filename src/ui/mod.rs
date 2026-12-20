@@ -569,6 +569,9 @@ impl eframe::App for App {
         let mut scroll_to: Option<f32> = None;
         if let Some(sh) = &mut self.shots {
             ctx.request_repaint();
+            if sh.idx == 0 && sh.part == 0 && sh.since.elapsed() < Duration::from_millis(50) {
+                core::log_info("screenshot mode running");
+            }
             if sh.idx >= NAV.len() {
                 ctx.send_viewport_cmd(egui::ViewportCommand::Close);
             } else {
@@ -581,8 +584,10 @@ impl eframe::App for App {
                     let path = sh.dir.join(format!("{:02}-{}-{}.bmp", sh.idx, NAV[sh.idx].1.replace([' ', '&'], ""), sh.part));
                     let flag = sh.pending.clone();
                     let c = ctx.clone();
+                    core::log_info(format!("screenshot requested: {}", path.display()));
                     ctx.request_screenshot(move |img| {
                         save_bmp(&path, &img);
+                        core::log_info(format!("screenshot saved: {} {:?}", path.display(), img.size()));
                         *flag.lock().unwrap() = false;
                         c.request_repaint();
                     });

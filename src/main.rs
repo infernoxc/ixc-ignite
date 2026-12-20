@@ -55,6 +55,10 @@ fn ask(text: &str, buttons: u32) -> i32 {
 }
 
 fn main() {
+    std::panic::set_hook(Box::new(|info| {
+        let bt = std::backtrace::Backtrace::force_capture();
+        core::log_err("PANIC", format!("{info}\n{bt}"));
+    }));
     let args: Vec<String> = std::env::args().skip(1).collect();
     let has = |a: &str| args.iter().any(|x| x.eq_ignore_ascii_case(a));
     let code = if has("--selftest") {
