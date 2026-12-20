@@ -389,7 +389,42 @@ const NAV: &[(Page, &str, &str)] = &[
     (Page::Settings, "Settings & About", "App"),
 ];
 
+/// `--screenshots <folder>`: visits every page and saves what it shows (used to test the interface).
+struct Shots {
+    dir: std::path::PathBuf,
+    idx: usize,
+    part: usize,
+    since: Instant,
+    pending: Arc<Mutex<bool>>,
+}
+
+fn save_bmp(path: &std::path::Path, img: &egui::ColorImage) {
+    let [w, h] = img.size();
+    let row = (w * 3).div_ceil(4) * 4;
+    let mut b = Vec::with_capacity(54 + row * h);
+    let size = (54 + row * h) as u32;
+    b.extend_from_slice(b"BM");
+    b.extend_from_slice(&size.to_le_bytes());
+    b.extend_from_slice(&[0; 4]);
+    b.extend_from_slice(&54u32.to_le_bytes());
+    b.extend_from_slice(&40u32.to_le_bytes());
+    b.extend_from_slice(&(w as i32).to_le_bytes());
+    b.extend_from_slice(&(-(h as i32)).to_le_bytes());
+    b.extend_from_slice(&1u16.to_le_bytes());
+    b.extend_from_slice(&24u16.to_le_bytes());
+    b.extend_from_slice(&[0; 24]);
+    for y in 0..h {
+        for x in 0..w {
+            let c = img.pixels()[y * w + x];
+            b.extend_from_slice(&[c.b(), c.g(), c.r()]);
+        }
+        b.extend(std::iter::repeat_n(0u8, row - w * 3));
+    }
+    let _ = std::fs::write(path, b);
+}
+
 pub struct App {
+    shots: Option<Shots>,
     pub sh: Shared,
     page: Page,
     last_sample: Instant,
@@ -438,7 +473,13 @@ impl App {
         if let Some(n) = update_note {
             sh.toast(n);
         }
+        let shots = std::env::args().skip_while(|a| a != "--screenshots").nth(1).map(|d| {
+            let dir = std::path::PathBuf::from(d);
+            let _ = std::fs::create_dir_all(&dir);
+            Shots { dir, idx: 0, part: 0, since: Instant::now(), pending: Arc::new(Mutex::new(false)) }
+        });
         App {
+            shots,
             sh,
             page: Page::Dashboard,
             last_sample: Instant::now(),
@@ -525,6 +566,35 @@ impl eframe::App for App {
             self.page = p;
         }
         let _ = self.last_sample;
+        let mut scroll_to: Option<f32> = None;
+        if let Some(sh) = &mut self.shots {
+            ctx.request_repaint();
+            if sh.idx >= NAV.len() {
+                ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+            } else {
+                self.page = NAV[sh.idx].0;
+                scroll_to = Some(sh.part as f32 * 650.0);
+                let wait = if sh.part == 0 { 7 } else { 1 };
+                let busy = *sh.pending.lock().unwrap();
+                if !busy && sh.since.elapsed() > Duration::from_secs(wait) {
+                    *sh.pending.lock().unwrap() = true;
+                    let path = sh.dir.join(format!("{:02}-{}-{}.bmp", sh.idx, NAV[sh.idx].1.replace([' ', '&'], ""), sh.part));
+                    let flag = sh.pending.clone();
+                    let c = ctx.clone();
+                    ctx.request_screenshot(move |img| {
+                        save_bmp(&path, &img);
+                        *flag.lock().unwrap() = false;
+                        c.request_repaint();
+                    });
+                    sh.part += 1;
+                    if sh.part == 3 {
+                        sh.part = 0;
+                        sh.idx += 1;
+                    }
+                    sh.since = Instant::now();
+                }
+            }
+        }
         egui::Panel::left("nav").resizable(false).exact_size(210.0).frame(egui::Frame::new().fill(Color32::from_rgb(14, 14, 18)).inner_margin(12.0)).show(ui, |ui| {
             ui.horizontal(|ui| {
                 ui.label(RichText::new("IXC").size(24.0).strong().color(ACCENT));
@@ -573,7 +643,11 @@ impl eframe::App for App {
             }
         }
         egui::CentralPanel::default().frame(egui::Frame::new().fill(BG).inner_margin(egui::Margin { left: 18, right: 12, top: 14, bottom: 8 })).show(ui, |ui| {
-            egui::ScrollArea::vertical().auto_shrink(false).id_salt(format!("{:?}", self.page)).show(ui, |ui| {
+            let mut sa = egui::ScrollArea::vertical().auto_shrink(false).id_salt(format!("{:?}", self.page));
+            if let Some(y) = scroll_to {
+                sa = sa.vertical_scroll_offset(y);
+            }
+            sa.show(ui, |ui| {
                 ui.set_max_width(1100.0);
                 match self.page {
                     Page::Dashboard => self.p_dash.ui(ui, &mut self.sh),
