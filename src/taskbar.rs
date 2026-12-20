@@ -40,14 +40,12 @@ pub const ITEMS: &[TbItem] = &[
     item!("badges", "Buttons", "Unread badges on buttons", "The small counters, for example on chat apps.", ADV, "TaskbarBadges", 1, 0, OFF_ON, B01),
     item!("flash", "Buttons", "Flashing buttons", "An app may flash its button to ask for attention.", ADV, "TaskbarFlashing", 1, 22000, OFF_ON, B01),
     item!("endtask", "Buttons", "End task in the right-click menu", "Close a frozen app straight from its taskbar button.", r"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TaskbarDeveloperSettings", "TaskbarEndTask", 0, 22631, OFF_ON, B01),
-    item!("animations", "Buttons", "Taskbar animations", "The small movements when buttons open and close.", ADV, "TaskbarAnimations", 1, 0, OFF_ON, B01),
     item!("seconds", "Clock and corner", "Seconds in the clock", "Shows 12:30:45 instead of 12:30. Uses a little more power.", ADV, "ShowSecondsInSystemClock", 0, 22621, OFF_ON, B01),
     item!("desktopcorner", "Clock and corner", "Show desktop corner", "Click the far corner of the taskbar to see the desktop.", ADV, "TaskbarSd", 1, 22000, OFF_ON, B01),
     item!("monitors", "Second screen", "Taskbar on every screen", "A taskbar on your other monitors too.", ADV, "MMTaskbarEnabled", 1, 0, &["Main only", "Every screen"], B01),
     item!("monitorapps", "Second screen", "Where app buttons appear", "With a taskbar on every screen.", ADV, "MMTaskbarMode", 0, 0, &["All taskbars", "Main and its screen", "Its screen only"], B012),
     item!("colour", "Colour", "Taskbar and Start colour", "Windows mode: changes the taskbar and Start, not your apps.", THEMES, "SystemUsesLightTheme", 1, 0, &["Dark", "Light"], B01),
     item!("accent", "Colour", "Accent colour on the taskbar", "Paints the taskbar in your Windows accent colour. Needs the dark colour.", THEMES, "ColorPrevalence", 0, 0, OFF_ON, B01),
-    item!("transparency", "Colour", "See-through effects", "Transparency of the taskbar, Start and menus.", THEMES, "EnableTransparency", 1, 0, OFF_ON, B01),
 ];
 
 pub const STYLES: &[(&str, &str)] = &[
@@ -260,11 +258,40 @@ mod tests {
     use super::*;
     #[test]
     fn taskbar_items_and_styles() {
-        assert_eq!(ITEMS.len(), 16);
+        assert_eq!(ITEMS.len(), 14);
         let g = style_values("Gaming");
         assert!(g.contains(&("endtask", 1)) && g.contains(&("align", 0)));
         assert_eq!(style_values("Windows 11").len(), 9);
         assert_eq!(label(get("search"), 1), "Icon only");
         assert_eq!(label(get("search"), 7), "7");
+    }
+}
+
+#[cfg(test)]
+mod overlap_tests {
+    /// Two pages must never own the same Windows value, or resetting one would undo the other.
+    #[test]
+    fn taskbar_items_do_not_share_values_with_smart_tune() {
+        let tw = crate::tune::build(&crate::hw::HardwareInfo { ram_total_gb: 8.0, cores: 4, ..Default::default() }, false);
+        for i in super::ITEMS {
+            for t in &tw {
+                for e in t.entries() {
+                    assert!(!(e.sub.eq_ignore_ascii_case(i.sub) && e.name.eq_ignore_ascii_case(i.name)), "taskbar item {} and Smart Tune {} both change {}", i.id, t.id, i.name);
+                }
+            }
+        }
+    }
+    #[test]
+    fn smart_tune_settings_do_not_share_values() {
+        let tw = crate::tune::build(&crate::hw::HardwareInfo { ram_total_gb: 8.0, cores: 4, ..Default::default() }, false);
+        let mut seen = std::collections::HashMap::new();
+        for t in &tw {
+            for e in t.entries() {
+                let k = format!("{}\\{}", e.sub.to_lowercase(), e.name.to_lowercase());
+                if let Some(other) = seen.insert(k.clone(), t.id) {
+                    assert_eq!(other, t.id, "Smart Tune {} and {} both change {}", other, t.id, k);
+                }
+            }
+        }
     }
 }
