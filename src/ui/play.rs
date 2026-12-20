@@ -421,7 +421,7 @@ impl Boost {
                 ui.horizontal_wrapped(|ui| {
                     for (i, a) in apps.iter().enumerate() {
                         let running = !crate::ops::pids_by_name(a).is_empty();
-                        if ui.button(format!("{a}{}  ✕", if running { " (running)" } else { "" })).on_hover_text("Remove from the list").clicked() {
+                        if ui.button(format!("{a}{}  x", if running { " (running)" } else { "" })).on_hover_text("Remove from the list").clicked() {
                             remove = Some(i);
                         }
                     }

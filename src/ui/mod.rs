@@ -461,6 +461,7 @@ struct Shots {
     part: usize,
     since: Instant,
     pending: Arc<Mutex<bool>>,
+    requested: bool,
 }
 
 fn save_bmp(path: &std::path::Path, img: &egui::ColorImage) {
@@ -562,7 +563,7 @@ impl App {
         let shots = std::env::args().skip_while(|a| a != "--screenshots").nth(1).map(|d| {
             let dir = std::path::PathBuf::from(d);
             let _ = std::fs::create_dir_all(&dir);
-            Shots { dir, idx: 0, part: 0, since: Instant::now(), pending: Arc::new(Mutex::new(false)) }
+            Shots { dir, idx: 0, part: 0, since: Instant::now(), pending: Arc::new(Mutex::new(false)), requested: false }
         });
         App {
             shots,
@@ -666,24 +667,26 @@ impl eframe::App for App {
                 scroll_to = Some(sh.part as f32 * 650.0);
                 let wait = if sh.part == 0 { 7 } else { 1 };
                 let busy = *sh.pending.lock().unwrap();
-                if !busy && sh.since.elapsed() > Duration::from_secs(wait) {
-                    *sh.pending.lock().unwrap() = true;
-                    let path = sh.dir.join(format!("{:02}-{}-{}.bmp", sh.idx, NAV[sh.idx].1.replace([' ', '&'], ""), sh.part));
-                    let flag = sh.pending.clone();
-                    let c = ctx.clone();
-                    core::log_info(format!("screenshot requested: {}", path.display()));
-                    ctx.request_screenshot(move |img| {
-                        save_bmp(&path, &img);
-                        core::log_info(format!("screenshot saved: {} {:?}", path.display(), img.resolution()));
-                        *flag.lock().unwrap() = false;
-                        c.request_repaint();
-                    });
+                if sh.requested && !busy {
+                    // the picture of this part is saved: move on
+                    sh.requested = false;
                     sh.part += 1;
                     if sh.part == 3 {
                         sh.part = 0;
                         sh.idx += 1;
                     }
                     sh.since = Instant::now();
+                } else if !sh.requested && sh.since.elapsed() > Duration::from_secs(wait) {
+                    *sh.pending.lock().unwrap() = true;
+                    sh.requested = true;
+                    let path = sh.dir.join(format!("{:02}-{}-{}.bmp", sh.idx, NAV[sh.idx].1.replace([' ', '&'], ""), sh.part));
+                    let flag = sh.pending.clone();
+                    let c = ctx.clone();
+                    ctx.request_screenshot(move |img| {
+                        save_bmp(&path, &img);
+                        *flag.lock().unwrap() = false;
+                        c.request_repaint();
+                    });
                 }
             }
         }
@@ -741,7 +744,8 @@ impl eframe::App for App {
                 sa = sa.vertical_scroll_offset(y);
             }
             sa.show(ui, |ui| {
-                ui.set_max_width(1100.0);
+                let w = ui.available_width().min(1100.0);
+                ui.set_max_width(w);
                 match self.page {
                     Page::Setup => self.p_setup.ui(ui, &mut self.sh),
                     Page::Dashboard => self.p_dash.ui(ui, &mut self.sh),
