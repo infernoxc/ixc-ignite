@@ -1,0 +1,65 @@
+[package]
+name = "ixc-pc-ready"
+version = "2.0.0"
+edition = "2024"
+description = "IXC Ignite - game boost, tuning and cleanup for Windows gamers"
+authors = ["InFerNoxC"]
+license = "MIT"
+repository = "https://github.com/infernoxc/ixc-pc-ready"
+build = "build.rs"
+
+[[bin]]
+name = "IXC-Ignite"
+path = "src/main.rs"
+
+[dependencies]
+regex = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+ureq = { version = "3", default-features = false, features = ["native-tls", "gzip"] }
+
+[target.'cfg(windows)'.dependencies]
+eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts"] }
+egui_extras = { version = "0.38", default-features = false }
+winreg = "0.56"
+wmi = "0.18"
+sysinfo = { version = "0.40", default-features = false, features = ["system", "disk"] }
+windows = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_System_Power",
+  "Win32_System_Threading",
+  "Win32_System_ProcessStatus",
+  "Win32_System_Performance",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Memory",
+  "Win32_System_Console",
+  "Win32_System_Diagnostics_ToolHelp",
+  "Win32_System_Services",
+  "Win32_System_RemoteDesktop",
+  "Win32_System_SystemInformation",
+  "Win32_System_Registry",
+  "Win32_System_Restore",
+  "Win32_Storage_FileSystem",
+  "Win32_System_Ioctl",
+  "Win32_System_IO",
+  "Win32_Graphics_Gdi",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_UI_Shell",
+  "Win32_Security",
+  "Win32_Security_Authorization",
+  "Win32_NetworkManagement_IpHelper",
+  "Win32_NetworkManagement_Ndis",
+  "Win32_Networking_WinSock",
+] }
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = true
+panic = "unwind"
