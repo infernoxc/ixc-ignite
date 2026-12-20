@@ -54,6 +54,8 @@ pub fn run_read_only() -> (String, usize) {
     t.check("installed apps", !crate::apps::read_installed().is_empty(), "");
     t.check("startup items", true, format!("{} run entries", crate::startup::run_items().len()));
     t.check("taskbar values", true, format!("align = {}", crate::taskbar::current(crate::taskbar::get("align"))));
+    let u = crate::setup::check();
+    t.check("update check reaches GitHub (HTTPS)", u.ok, if u.ok { format!("latest {} (newer: {})", u.tag, u.newer) } else { u.error.clone() });
     t.check("page file", true, crate::pagefile::describe(&crate::pagefile::read()));
     t.check("active network adapter", crate::dns::active_nic().is_some(), crate::dns::active_nic().map(|n| n.name).unwrap_or_default());
     let ov = crate::overlays::categories();

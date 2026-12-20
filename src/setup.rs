@@ -227,7 +227,7 @@ pub fn parse_version(tag: &str) -> Option<(u32, u32, u32)> {
 }
 
 fn agent() -> ureq::Agent {
-    ureq::Agent::config_builder().timeout_global(Some(std::time::Duration::from_secs(120))).user_agent(format!("IXC-Ignite/{VERSION}")).http_status_as_error(false).build().into()
+    ureq::Agent::config_builder().tls_config(ureq::tls::TlsConfig::builder().provider(ureq::tls::TlsProvider::NativeTls).build()).timeout_global(Some(std::time::Duration::from_secs(120))).user_agent(format!("IXC-Ignite/{VERSION}")).http_status_as_error(false).build().into()
 }
 
 /// Reads the latest GitHub release and finds the exe and its .sha256 file.
