@@ -820,30 +820,10 @@ impl eframe::App for App {
             }
         }
         egui::Panel::left("nav").resizable(false).exact_size(210.0).frame(egui::Frame::new().fill(Color32::from_rgb(14, 14, 18)).inner_margin(12.0)).show(ui, |ui| {
-            ui.horizontal(|ui| {
-                ui.label(RichText::new("IXC").size(24.0).strong().color(ACCENT));
-                ui.label(RichText::new("Ignite").size(24.0).strong());
-            });
-            ui.label(RichText::new(format!("v{}  by InFerNoxC", core::VERSION)).size(11.0).color(MUTED));
-            ui.add_space(10.0);
-            let mut group = "";
-            for (p, name, g) in NAV {
-                if *g != group {
-                    group = g;
-                    ui.add_space(6.0);
-                    ui.label(RichText::new(g.to_uppercase()).size(10.5).color(MUTED));
-                }
-                let selected = self.page == *p;
-                let icon = NAV_ICONS.iter().find(|(n, _)| n == name).map(|x| x.1).unwrap_or("");
-                let col = if selected { ACCENT } else { Color32::from_gray(215) };
-                let badge = if *p == Page::GameBoost && crate::game::active() { RichText::new("● ON").size(11.0).color(GOOD) } else { RichText::new("") };
-                let r = ui.add(egui::Button::selectable(selected, RichText::new(format!("{icon}   {name}")).color(col)).right_text(badge).min_size(egui::vec2(186.0, 30.0)));
-                if r.clicked() {
-                    self.page = *p;
-                }
-            }
+            let page = &mut self.page;
+            let busy = self.sh.busy();
             ui.with_layout(egui::Layout::bottom_up(egui::Align::Min), |ui| {
-                if self.sh.busy() {
+                if busy {
                     ui.horizontal(|ui| {
                         ui.add(egui::Spinner::new());
                         ui.label(RichText::new("Working...").color(MUTED));
@@ -852,6 +832,33 @@ impl eframe::App for App {
                 if !crate::win::is_admin() {
                     ui.label(RichText::new("Not running as administrator: most changes will fail.").color(BAD).size(11.0));
                 }
+                ui.with_layout(egui::Layout::top_down(egui::Align::Min), |ui| {
+                    // scrolls when the window is short, so every page stays reachable
+                    egui::ScrollArea::vertical().id_salt("nav_scroll").auto_shrink([false, false]).show(ui, |ui| {
+                        ui.horizontal(|ui| {
+                            ui.label(RichText::new("IXC").size(24.0).strong().color(ACCENT));
+                            ui.label(RichText::new("Ignite").size(24.0).strong());
+                        });
+                        ui.label(RichText::new(format!("v{}  by InFerNoxC", core::VERSION)).size(11.0).color(MUTED));
+                        ui.add_space(10.0);
+                        let mut group = "";
+                        for (p, name, g) in NAV {
+                            if *g != group {
+                                group = g;
+                                ui.add_space(6.0);
+                                ui.label(RichText::new(g.to_uppercase()).size(10.5).color(MUTED));
+                            }
+                            let selected = *page == *p;
+                            let icon = NAV_ICONS.iter().find(|(n, _)| n == name).map(|x| x.1).unwrap_or("");
+                            let col = if selected { ACCENT } else { Color32::from_gray(215) };
+                            let badge = if *p == Page::GameBoost && crate::game::active() { RichText::new("● ON").size(11.0).color(GOOD) } else { RichText::new("") };
+                            let r = ui.add(egui::Button::selectable(selected, RichText::new(format!("{icon}   {name}")).color(col)).right_text(badge).min_size(egui::vec2(180.0, 30.0)));
+                            if r.clicked() {
+                                *page = *p;
+                            }
+                        }
+                    });
+                });
             });
         });
         let toast = self.sh.toast.clone();
@@ -949,8 +956,9 @@ mod click_tests {
 
     fn nav(h: &mut Harness<'_, App>, name: &str) {
         let label = format!("   {name}");
-        let node = h.query_all_by_label_contains(&label).next().unwrap_or_else(|| panic!("no navigation button for {name}"));
-        node.click();
+        h.query_all_by_label_contains(&label).next().unwrap_or_else(|| panic!("no navigation button for {name}")).scroll_to_me();
+        frames(h, 3);
+        h.query_all_by_label_contains(&label).next().unwrap().click();
         frames(h, 4);
     }
 
@@ -1008,6 +1016,8 @@ mod click_tests {
         let tw = crate::tune::build(&hw, false);
         let t = tw.iter().find(|t| t.id == "startdelay").expect("startdelay");
         let before = t.current();
+        h.get_by_label(t.title).scroll_to_me();
+        frames(&mut h, 3);
         h.get_by_label(t.title).click();
         assert!(wait_for(&mut h, "Make restore point, then apply", 5), "the restore-point question did not appear");
         h.get_by_label("Cancel").click();
