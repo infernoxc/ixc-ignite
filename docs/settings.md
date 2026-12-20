@@ -1,437 +1,800 @@
 # About and Settings
 
-[All pages](README.md) | [Download](https://github.com/infernoxc/ixc-pc-ready/releases/latest)
-
 App settings, updating the app itself, and backup of your choices.
 
-**What it does not do:** It does not collect or send data about you.
+## Other Store apps
 
-**How to undo:** 
+**What it does:** Removes a Store app that is not on the recommended list.
 
-## On this page
+**What it does not do:** The app cannot know whether you need it. Never ticked for you.
 
-**Sections of this page:** [App updates](#sec-updates), [Behaviour](#sec-behaviour), [Backup and restore](#sec-backup-and-restore), [Performance of this app](#sec-performance-of-this-app), [What this app will and will not do](#sec-what-this-app-will-and-will-not-do), [Files](#sec-files), [Restore points](#sec-restore-points)
+**Undo:** Reinstall from the Microsoft Store.
 
-**Buttons:** [Reset everything this app changed](#btn-resetall)
-
-**Settings:** [Keep running in the tray](#set-tray), [Start with Windows](#set-autostart), [Check when the app starts](#set-updatecheck), [Sensor refresh rate](#set-interval), [Restore point before changes](#set-restoreauto)
-
-[The code that makes the changes](#code)
-
-## Sections of this page
-
-<a name="sec-updates"></a>
-### App updates
-
-Checks GitHub Releases, downloads the new IXC-PC-Ready.exe, checks its SHA-256 against the published one, replaces the old file and restarts.
-
-- **Does not:** Nothing is installed without your click. The checksum proves the download matches the release; the app is not code-signed.
-- **Undo:** Download an older version from the Releases page.
-
-<a name="sec-behaviour"></a>
-### Behaviour
-
-Tray and start-up choices.
-
-- **Does not:** Both are off until you turn them on.
-- **Undo:** 
-
-<a name="sec-backup-and-restore"></a>
-### Backup and restore
-
-Saves your settings and app profiles to a file, or loads them.
-
-- **Does not:** Does not back up Windows or your files.
-- **Undo:** Importing keeps a backup of the current settings.
-
-<a name="sec-performance-of-this-app"></a>
-### Performance of this app
-
-Makes the app lighter on weak PCs.
-
-- **Does not:** Does not affect your games.
-- **Undo:** 
-
-<a name="sec-what-this-app-will-and-will-not-do"></a>
-### What this app will and will not do
-
-The safety rules of the app.
-
-- **Does not:** It is text only.
-- **Undo:** 
-
-<a name="sec-files"></a>
-### Files
-
-Where the app keeps its settings, backups and log.
-
-- **Does not:** It is text only.
-- **Undo:** 
-
-<a name="sec-restore-points"></a>
-### Restore points
-
-Makes a Windows restore point before the first change in each session, and lets you make one any time.
-
-- **Does not:** Does not back up your documents and does not bring back deleted temporary files. Windows decides how long it keeps old points.
-- **Undo:** Open System Restore and pick a point.
-
-**Exactly what changes on your PC**
+**Exact change:**
 
 ```
-Checkpoint-Computer -Description 'IXC PC Ready before changes'
+Remove-AppxPackage -Package <full package name>
 ```
 
-## Buttons
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
 
-<a name="btn-resetall"></a>
-### Reset everything this app changed
+## Block all overlays
 
-Puts Smart Tune settings, app profiles, services, startup items, overlays, DNS and virtual memory back to their saved originals.
+**What it does:** Blocks every overlay listed on this page after you confirm.
 
-- **Does not:** Does not reinstall removed apps, bring back deleted files or undo installed updates. Things changed outside this app are left as they are.
-- **Undo:** Apply the settings again, or use System Restore.
+**What it does not do:** RTSS, OBS, the Steam shader cache and driver layers stay as they are.
 
-[See the code that applies and undoes this](#code)
+**Undo:** Allow all again.
 
-## Settings
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
 
-<a name="set-tray"></a>
-### Keep running in the tray
+## Find all leftovers
 
-Closing the window hides the app next to the clock.
+**What it does:** Finds entries for programs that are gone: dead uninstall entries, broken shortcuts and program folders with no program in them.
 
-- **Does not:** Does not start it with Windows.
-- **Undo:** Switch it off.
+**What it does not do:** Does not remove anything by itself. It can miss things, and a folder with files in it is never ticked for you.
 
-[See the code that applies and undoes this](#code)
+**Undo:** Files: Recycle Bin. Registry: double-click the saved .reg file.
 
-<a name="set-autostart"></a>
-### Start with Windows
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
 
-Opens the app quietly in the tray after you sign in.
+## Recommended priorities
 
-- **Does not:** Does not change anything else at start-up. Off by default.
-- **Undo:** Switch it off.
+**What it does:** Games High; OBS and Wave Link Above normal; Discord, browsers, launchers and background apps Below normal.
 
-**Exactly what changes on your PC**
+**What it does not do:** Does not use Low or Realtime, and leaves unknown programs alone. The list is shown before anything changes.
+
+**Undo:** Reset to original, per program.
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+
+## Reset everything this app changed
+
+**What it does:** Puts Smart Tune settings, app profiles, services, startup items, overlays, DNS and virtual memory back to their saved originals.
+
+**What it does not do:** Does not reinstall removed apps, bring back deleted files or undo installed updates. Things changed outside this app are left as they are.
+
+**Undo:** Apply the settings again, or use System Restore.
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/safety.rs#L57)
+
+## Set up all my games
+
+**What it does:** For every detected game: CPU and disk priority High, graphics High performance, fullscreen optimizations off, DPI by application.
+
+**What it does not do:** Does not change programs that are not games. Protected and anti-cheat programs are skipped.
+
+**Undo:** Reset to original, per program.
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/profiles.rs#L465)
+
+## Open StartAllBack settings
+
+**What it does:** Opens the settings window of StartAllBack, a separate program already on this PC.
+
+**What it does not do:** This app does not change StartAllBack's own settings, install it or license it.
+
+**Undo:** Nothing to undo.
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+
+## Restart taskbar
+
+**What it does:** Closes Explorer so Windows starts it again and every taskbar setting is read fresh.
+
+**What it does not do:** Does not restart the PC or close your apps and games. Open File Explorer windows close.
+
+**Undo:** Nothing to undo.
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+
+## Folder leftover
+
+**What it does:** A folder left behind by a removed program.
+
+**What it does not do:** Removed only if ticked. Look inside first if it has files.
+
+**Undo:** Restore it from the Recycle Bin.
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/apps.rs#L269)
+
+## Registry leftover
+
+**What it does:** A registry key left behind by a removed program.
+
+**What it does not do:** Removed only if ticked. It is exported to a .reg file first, and left alone if that export fails.
+
+**Undo:** Double-click the saved .reg file.
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/apps.rs#L269)
+
+## Shortcut leftover
+
+**What it does:** A shortcut pointing to something that no longer exists.
+
+**What it does not do:** Does not touch any program.
+
+**Undo:** Restore it from the Recycle Bin.
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/apps.rs#L269)
+
+## Discord overlay
+
+**What it does:** Stops Discord's in-game bubbles loading.
+
+**What it does not do:** Voice chat and messages keep working. A Discord update can undo the block.
+
+**Undo:** Switch it off.
+
+**Exact change:**
 
 ```
-Task Scheduler task 'IXC PC Ready' running IXC-PC-Ready.exe --tray
+Deny 'execute' on the overlay's DLL files for signed-in users:
+icacls "<file>.dll" /deny *S-1-5-4:(X)     undo: icacls "<file>.dll" /remove:d *S-1-5-4
 ```
 
-[See the code that applies and undoes this](#code)
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L66)
 
-<a name="set-updatecheck"></a>
-### Check when the app starts
+## EA app overlay
 
-Looks on GitHub for a newer version when the app opens.
+**What it does:** Stops the EA in-game menu loading.
 
-- **Does not:** Does not download or install without your click. Off by default.
-- **Undo:** Switch it off.
+**What it does not do:** Some EA games may expect it. A launcher update can undo the block.
 
-**Exactly what changes on your PC**
+**Undo:** Switch it off.
+
+**Exact change:**
+
+```
+Deny 'execute' on the overlay's DLL files for signed-in users:
+icacls "<file>.dll" /deny *S-1-5-4:(X)     undo: icacls "<file>.dll" /remove:d *S-1-5-4
+```
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L66)
+
+## Epic overlay
+
+**What it does:** Stops the Epic Games in-game menu loading.
+
+**What it does not do:** Friends and purchases inside the overlay stop working.
+
+**Undo:** Switch it off.
+
+**Exact change:**
+
+```
+Deny 'execute' on the overlay's DLL files for signed-in users:
+icacls "<file>.dll" /deny *S-1-5-4:(X)     undo: icacls "<file>.dll" /remove:d *S-1-5-4
+```
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L66)
+
+## Steam overlay
+
+**What it does:** Stops Steam's in-game menu loading into games.
+
+**What it does not do:** Also stops in-game purchases that open through Steam. Does not touch Steam games or your account. A Steam update can undo the block.
+
+**Undo:** Switch it off, or Allow all again.
+
+**Exact change:**
+
+```
+Deny 'execute' on the overlay's DLL files for signed-in users:
+icacls "<file>.dll" /deny *S-1-5-4:(X)     undo: icacls "<file>.dll" /remove:d *S-1-5-4
+```
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L66)
+
+## Ubisoft overlay
+
+**What it does:** Stops the Ubisoft Connect in-game menu loading.
+
+**What it does not do:** Some Ubisoft games may expect it.
+
+**Undo:** Switch it off.
+
+**Exact change:**
+
+```
+Deny 'execute' on the overlay's DLL files for signed-in users:
+icacls "<file>.dll" /deny *S-1-5-4:(X)     undo: icacls "<file>.dll" /remove:d *S-1-5-4
+```
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L66)
+
+## CPU priority
+
+**What it does:** How much processor time the program gets against others. Options: Not set, Low, Below normal, Normal, Above normal, High. Windows applies it every time the program starts.
+
+**What it does not do:** Does not make the CPU faster and never uses Realtime. Anti-cheat and core Windows programs cannot be changed.
+
+**Undo:** Choose Not set, or Reset to original.
+
+**Exact change:**
+
+```
+HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\<program.exe>\PerfOptions
+    CpuPriorityClass = 1 Low, 5 Below normal, 2 Normal, 6 Above normal, 3 High
+```
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/profiles.rs#L465)
+
+## Disk priority (I/O)
+
+**What it does:** Which program the drive serves first when it is busy.
+
+**What it does not do:** Does not make the drive faster.
+
+**Undo:** Choose Not set, or Reset to original.
+
+**Exact change:**
+
+```
+...\Image File Execution Options\<program.exe>\PerfOptions
+    IoPriority = 1 Low, 2 Normal, 3 High
+```
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/profiles.rs#L465)
+
+## Fullscreen optimizations
+
+**What it does:** Turning them off makes the game use classic exclusive fullscreen.
+
+**What it does not do:** Does not change resolution or refresh rate. Alt+Tab can be slower. The effect differs per game.
+
+**Undo:** Set it back to on, or Reset to original.
+
+**Exact change:**
+
+```
+HKCU\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers
+    <program path> = ~ DISABLEDXMAXIMIZEDWINDOWEDMODE
+```
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/profiles.rs#L465)
+
+## Graphics card
+
+**What it does:** Which GPU Windows uses for the program.
+
+**What it does not do:** Does not change driver settings. With one graphics card it makes no difference.
+
+**Undo:** Choose Not set.
+
+**Exact change:**
+
+```
+HKCU\Software\Microsoft\DirectX\UserGpuPreferences
+    <program path> = GpuPreference=1; (power saving) or 2; (high performance)
+```
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/profiles.rs#L465)
+
+## High DPI scaling override
+
+**What it does:** The Compatibility tab setting 'Override high DPI scaling behaviour'. Application: the program scales itself. System: Windows stretches it. System (Enhanced): Windows redraws text sharper.
+
+**What it does not do:** Does nothing visible when Windows display scaling is 100%. Does not change in-game resolution.
+
+**Undo:** Choose Not set, or Reset to original.
+
+**Exact change:**
+
+```
+HKCU\...\AppCompatFlags\Layers
+    <program path> = ~ HIGHDPIAWARE (Application), DPIUNAWARE (System), GDIDPISCALING DPIUNAWARE (Enhanced)
+```
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/profiles.rs#L465)
+
+## Automatic app updates
+
+**What it does:** Optionally updates apps weekly or monthly.
+
+**What it does not do:** Open apps and skipped apps are left alone. Off by default.
+
+**Undo:** Choose Off.
+
+**Exact change:**
+
+```
+Task Scheduler task running IXC-Ignite.exe --appupdate; each app: winget upgrade --id <id> --exact --silent
+```
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+
+## Background services from installed apps
+
+**What it does:** Helpers that run all the time. Off sets them to start only when needed.
+
+**What it does not do:** Does not delete the service. Hardware, audio, network, security and anti-cheat services are locked.
+
+**Undo:** Switch it on.
+
+**Exact change:**
+
+```
+sc config "<service>" start= demand   (on: start= auto)
+```
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+
+## Backup and restore
+
+**What it does:** Saves your settings and app profiles to a file, or loads them.
+
+**What it does not do:** Does not back up Windows or your files.
+
+**Undo:** Importing keeps a backup of the current settings.
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+
+## Behaviour
+
+**What it does:** Tray and start-up choices.
+
+**What it does not do:** Both are off until you turn them on.
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+
+## Driver updates from Windows Update
+
+**What it does:** Asks Windows Update for drivers and installs the ones you choose.
+
+**What it does not do:** Does not install Windows feature or quality updates from here. Needs the Windows Update service to be allowed on your PC.
+
+**Undo:** Device Manager > Roll Back Driver.
+
+**Exact change:**
+
+```
+Microsoft.Update.Session: search drivers, download, install
+```
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+
+## Files
+
+**What it does:** Where the app keeps its settings, backups and log.
+
+**What it does not do:** It is text only.
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+
+## Needs attention
+
+**What it does:** Devices that Windows reports as having a problem.
+
+**What it does not do:** It does not fix them by itself.
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+
+## Optional Windows services
+
+**What it does:** Built-in services that can safely start only when needed.
+
+**What it does not do:** Does not disable or delete them.
+
+**Undo:** Switch it on.
+
+**Exact change:**
+
+```
+sc config "<service>" start= demand   (on: start= auto)
+```
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+
+## Performance of this app
+
+**What it does:** Makes the app lighter on weak PCs.
+
+**What it does not do:** Does not affect your games.
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+
+## Restore points
+
+**What it does:** Makes a Windows restore point before the first change in each session, and lets you make one any time.
+
+**What it does not do:** Does not back up your documents and does not bring back deleted temporary files. Windows decides how long it keeps old points.
+
+**Undo:** Open System Restore and pick a point.
+
+**Exact change:**
+
+```
+Checkpoint-Computer -Description 'IXC Ignite before changes'
+```
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+
+## Scheduled tasks at sign-in
+
+**What it does:** Background tasks installed by apps.
+
+**What it does not do:** Windows' own tasks are hidden and never changed. Nothing is deleted.
+
+**Undo:** Switch it on.
+
+**Exact change:**
+
+```
+Task Scheduler: task Enabled = false
+```
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+
+## Startup apps
+
+**What it does:** Programs that open when you sign in. Switch off to stop one opening by itself.
+
+**What it does not do:** Does not uninstall or delete it. You can still open it yourself.
+
+**Undo:** Switch it on.
+
+**Exact change:**
+
+```
+Explorer\StartupApproved (the same switch Task Manager uses)
+```
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+
+## Update options
+
+**What it does:** Rules used by Update all and Update selected.
+
+**What it does not do:** They do not update anything by themselves.
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+
+## Update output
+
+**What it does:** Exactly what winget says, with the reason when something fails.
+
+**What it does not do:** It is a record only.
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+
+## App updates
+
+**What it does:** Checks GitHub Releases, downloads the new IXC-Ignite.exe, checks its SHA-256 against the published one, replaces the old file and restarts.
+
+**What it does not do:** Nothing is installed without your click. The checksum proves the download matches the release; the app is not code-signed.
+
+**Undo:** Download an older version from the Releases page.
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+
+## Vulkan layers
+
+**What it does:** Add-ons Windows loads into Vulkan games. Switch on means blocked. Overlay layers can be blocked.
+
+**What it does not do:** RTSS, OBS capture and graphics-driver layers cannot be blocked here, because your frame cap, stream capture or games would break. If one is already blocked, you can allow it again.
+
+**Undo:** Switch it back.
+
+**Exact change:**
+
+```
+HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers
+    <layer .json> = 1 (blocked) or 0 (allowed)
+```
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+
+## What this app will and will not do
+
+**What it does:** The safety rules of the app.
+
+**What it does not do:** It is text only.
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+
+## Start with Windows
+
+**What it does:** Opens the app quietly in the tray after you sign in.
+
+**What it does not do:** Does not change anything else at start-up. Off by default.
+
+**Undo:** Switch it off.
+
+**Exact change:**
+
+```
+Task Scheduler task 'IXC Ignite' running IXC-Ignite.exe --tray
+```
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+
+## Sensor refresh rate
+
+**What it does:** How often temperatures and usage are read.
+
+**What it does not do:** Nothing is read while the window is hidden unless Game Boost is on.
+
+**Undo:** Choose another rate.
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+
+## Restore point before tuning
+
+**What it does:** Ask me (default): before the first tuning change of a session (Smart Tune, App Profiles, Debloat, Startup, page file, DNS) you choose whether to make one. Always: made without asking. Never: skipped. Cleaning, Game Boost, overlays, the taskbar and app installs never make one.
+
+**What it does not do:** Never does not delete existing points.
+
+**Undo:** Pick Ask me again.
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/safety.rs#L34)
+
+## Keep running in the tray
+
+**What it does:** Closing the window hides the app next to the clock.
+
+**What it does not do:** Does not start it with Windows.
+
+**Undo:** Switch it off.
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+
+## Check when the app starts
+
+**What it does:** Looks on GitHub for a newer version when the app opens.
+
+**What it does not do:** Does not download or install without your click. Off by default.
+
+**Undo:** Switch it off.
+
+**Exact change:**
 
 ```
 GET https://api.github.com/repos/infernoxc/ixc-pc-ready/releases/latest
 ```
 
-[See the code that applies and undoes this](#code)
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
 
-<a name="set-interval"></a>
-### Sensor refresh rate
+## Leave open apps alone
 
-How often temperatures and usage are read.
+**What it does:** Skips apps that are running.
 
-- **Does not:** Nothing is read while the window is hidden unless Game Mode is on.
-- **Undo:** Choose another rate.
+**What it does not do:** Does not close your apps when on.
 
-[See the code that applies and undoes this](#code)
+**Undo:** Switch it off.
 
-<a name="set-restoreauto"></a>
-### Restore point before changes
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/updates.rs#L357)
 
-On: a restore point is made before the first change in each session.
+## Restore point before updating
 
-- **Does not:** Off does not delete existing points.
-- **Undo:** Reset turns it on.
+**What it does:** Makes a Windows restore point first.
 
-[See the code that applies and undoes this](#code)
+**What it does not do:** Does not back up your documents. Windows may skip it if a recent one exists.
 
-<a name="updating"></a>
-## How updating works
+**Undo:** Switch it off.
 
-1. **Check for update** asks GitHub for the latest release of this repository.
-2. If it is newer, the app downloads `IXC-PC-Ready.exe` and its `.sha256` file, and refuses the download if they do not match.
-3. The new file takes the place of the old one and the app opens again. Your settings and saved originals stay.
+**Exact change:**
 
-The check can be switched off in Settings. Nothing about your PC is sent.
-
-<a name="code"></a>
-## The code that makes the changes
-
-Copied from the source of version 1.3.0. Open a block to read it, or follow the link to the file on GitHub.
-
-<details>
-<summary><code>Safety.Ready</code> in Safety.cs, lines 23-37</summary>
-
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Safety.cs#L23-L37)
-
-```csharp
-/// <summary>
-/// Call before changing Windows. The first time in a run it makes a restore point and waits for it.
-/// False means the person chose not to go on. Every setting also keeps its own saved original.
-/// </summary>
-public static bool Ready()
-{
-    if (_done || !Auto) return true;
-    bool ok; string msg = CreateWithWindow(out ok);
-    if (ok) { _done = true; TuneKit.Record(msg); return true; }
-    MessageBoxResult r = Dlg.Show(msg + "\n\nGo on without a restore point? The app still saves the original value of each setting, so its Reset buttons work.\n\nTo fix restore points: Settings & About > Restore points > Open System Protection.",
-        Brand.Name, MessageBoxButton.YesNo, MessageBoxImage.Warning);
-    if (r != MessageBoxResult.Yes) return false;
-    _done = true;
-    return true;
-}
+```
+Checkpoint-Computer -Description 'IXC Ignite before updates'
 ```
 
-</details>
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/updates.rs#L357)
 
-<details>
-<summary><code>Safety.ResetEverything</code> in Safety.cs, lines 125-166</summary>
+## Retry a failed app once
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Safety.cs#L125-L166)
+**What it does:** Tries a failed app update a second time.
 
-```csharp
-/// <summary>Puts back every Windows change that has a saved original. Returns one line per area.</summary>
-public static List<string> ResetEverything()
-{
-    List<string> done = new List<string>();
-    Action<string, Func<string>> step = delegate(string name, Func<string> f)
-    {
-        try { done.Add(name + ": " + f()); }
-        catch (Exception ex) { Log.Err("reset all " + name, ex); done.Add(name + ": FAILED - " + ex.Message); }
-    };
-    step("Smart Tune", delegate
-    {
-        int n = 0, bad = 0;
-        foreach (Tweak t in TuneKit.Build(new HardwareInfo()))
-        {
-            if (t.AppSet == null || !t.AppSet()) continue;
-            try { t.Off(); n++; } catch (Exception ex) { bad++; Log.Err("reset " + t.Id, ex); }
-        }
-        return n + " setting(s) put back" + (bad > 0 ? ", " + bad + " failed" : "");
-    });
-    step("App profiles", delegate { return ProfileEngine.ResetAll() + " program(s) put back"; });
-    step("Services", delegate
-    {
-        List<SvcEntry> l = SvcKit.Catalog(); SvcKit.Read(l);
-        int n = 0;
-        foreach (SvcEntry s in l) if (s.Exists && SvcKit.Changed(s) && SvcKit.Restore(s) == null) n++;
-        return n + " restored";
-    });
-    step("Startup", delegate { return StartMgr.ResetAll() + " item(s) put back"; });
-    step("Game overlays", delegate
-    {
-        int n = 0;
-        foreach (OverlaySource s in OverlayKit.Scan())
-            foreach (string f in s.Files) if (OverlayKit.IsBlocked(f) && OverlayKit.SetBlocked(f, false) == null) n++;
-        foreach (VkLayer l in OverlayKit.Layers()) if (OverlayKit.ResetLayer(l)) n++;
-        return n + " allowed again";
-    });
-    step("Taskbar", delegate { return TaskbarKit.ResetAll() + " setting(s) put back"; });
-    step("DNS", delegate { if (!DnsKit.HasBackup()) return "not changed by this app"; return DnsKit.Restore() ?? "put back"; });
-    step("Virtual memory", delegate { if (Settings.Get("pagefile_backup", "") == "") return "not changed by this app"; return PagefileKit.Undo() ?? "put back (restart to apply)"; });
-    TuneKit.Record("Reset everything: " + string.Join("; ", done.ToArray()));
-    return done;
-}
+**What it does not do:** Does not retry updates you skipped.
+
+**Undo:** Switch it off.
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/updates.rs#L357)
+
+## Vulkan: Discord overlay
+
+**What it does:** Draws Discord's in-game bubbles inside Vulkan games.
+
+**What it does not do:** Does not change DirectX games, and does not uninstall or sign out of anything. Voice chat keeps working.
+
+**Undo:** Switch it off, or Reset.
+
+**Exact change:**
+
+```
+HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
+    <this layer's .json> = 1 (blocked) or 0 (allowed)
 ```
 
-</details>
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L309)
 
-<details>
-<summary><code>UpdatePicks.RestorePoint</code> in Feature_UpdExtras.cs, lines 60-61</summary>
+## Vulkan: graphics driver add-on
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_UpdExtras.cs#L60-L61)
+**What it does:** Installed by your graphics driver.
 
-```csharp
-/// <summary>Returns a plain sentence; ok is false only when no usable restore point exists.</summary>
-public static string RestorePoint(out bool ok) { return RestorePoint("IXC PC Ready before updates", out ok); }
+**What it does not do:** This app does not change it.
+
+**Undo:** Nothing to undo.
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L309)
+
+## Vulkan: Epic overlay
+
+**What it does:** Draws the Epic Games in-game menu inside Vulkan games.
+
+**What it does not do:** Does not change DirectX games, and does not uninstall or sign out of anything.
+
+**Undo:** Switch it off, or Reset.
+
+**Exact change:**
+
+```
+HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
+    <this layer's .json> = 1 (blocked) or 0 (allowed)
 ```
 
-</details>
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L309)
 
-<details>
-<summary><code>UpdatePicks.RestorePoint</code> in Feature_UpdExtras.cs, lines 63-72</summary>
+## Vulkan: GOG Galaxy overlay
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_UpdExtras.cs#L63-L72)
+**What it does:** Draws the GOG Galaxy in-game menu inside Vulkan games.
 
-```csharp
-public static string RestorePoint(string name, out bool ok)
-{
-    ok = false;
-    string script = "$ErrorActionPreference='Stop'; try { $b=@(Get-ComputerRestorePoint).Count; $l=@(Get-ComputerRestorePoint | Select-Object -Last 1).SequenceNumber; Checkpoint-Computer -Description '" + name + "' -RestorePointType APPLICATION_INSTALL -WarningAction SilentlyContinue; $n=@(Get-ComputerRestorePoint | Select-Object -Last 1).SequenceNumber; if($n -ne $l){'NEW'} elseif($b -gt 0){'RECENT'} else {'NONE'} } catch { 'ERR ' + $_.Exception.Message }";
-    Util.RunResult r = Util.Run("powershell.exe", "-NoProfile -ExecutionPolicy Bypass -Command \"" + script + "\"", 180000);
-    string o = (r.Out ?? "").Trim();
-    if (o.EndsWith("NEW")) { ok = true; return "Restore point created."; }
-    if (o.EndsWith("RECENT")) { ok = true; return "Windows already has a recent restore point, so it did not add another."; }
-    return "Could not make a restore point" + (o.StartsWith("ERR ") ? ": " + o.Substring(4) : ".");
-}
+**What it does not do:** Does not change DirectX games, and does not uninstall or sign out of anything.
+
+**Undo:** Switch it off, or Reset.
+
+**Exact change:**
+
+```
+HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
+    <this layer's .json> = 1 (blocked) or 0 (allowed)
 ```
 
-</details>
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L309)
 
-<details>
-<summary><code>Updater.Check</code> in Updater.cs, lines 63-98</summary>
+## Vulkan: Medal recorder
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Updater.cs#L63-L98)
+**What it does:** Lets Medal capture clips from Vulkan games.
 
-```csharp
-public static UpdateInfo Check()
-{
-    UpdateInfo u = new UpdateInfo();
-    try
-    {
-        string json = GetText(Api);
-        JavaScriptSerializer js = new JavaScriptSerializer();
-        Dictionary<string, object> d = (Dictionary<string, object>)js.DeserializeObject(json);
-        u.Tag = Convert.ToString(d["tag_name"]);
-        u.Notes = d.ContainsKey("body") ? Convert.ToString(d["body"]) : "";
-        u.PageUrl = d.ContainsKey("html_url") ? Convert.ToString(d["html_url"]) : Brand.RepoUrl;
-        u.Latest = Parse(u.Tag);
-        if (u.Latest == null) { u.Error = "The latest release has no version number in its tag (" + u.Tag + ")."; return u; }
-        object[] assets = d.ContainsKey("assets") ? d["assets"] as object[] : null;
-        if (assets != null)
-            foreach (object o in assets)
-            {
-                Dictionary<string, object> a = (Dictionary<string, object>)o;
-                string name = Convert.ToString(a["name"]), url = Convert.ToString(a["browser_download_url"]);
-                if (string.Equals(name, "IXC-PC-Ready.exe", StringComparison.OrdinalIgnoreCase)) { u.ExeUrl = url; try { u.ExeSize = Convert.ToInt64(a["size"]); } catch { } }
-                else if (string.Equals(name, "IXC-PC-Ready.exe.sha256", StringComparison.OrdinalIgnoreCase)) u.HashUrl = url;
-            }
-        Version cur = Parse(Brand.Version);
-        u.Newer = cur != null && u.Latest > cur;
-        u.Ok = true;
-    }
-    catch (WebException ex)
-    {
-        HttpWebResponse r = ex.Response as HttpWebResponse;
-        u.Error = r != null && r.StatusCode == HttpStatusCode.NotFound ? "No release has been published yet."
-            : r != null && (r.StatusCode == HttpStatusCode.Forbidden || (int)r.StatusCode == 429) ? "GitHub is limiting requests from your connection right now. Try again in an hour."
-            : "Could not reach GitHub: " + ex.Message;
-    }
-    catch (Exception ex) { u.Error = "Could not check for updates: " + ex.Message; Log.Err("update check", ex); }
-    return u;
-}
+**What it does not do:** Does not change DirectX games, and does not uninstall or sign out of anything. Medal may not record those games while it is blocked.
+
+**Undo:** Switch it off, or Reset.
+
+**Exact change:**
+
+```
+HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
+    <this layer's .json> = 1 (blocked) or 0 (allowed)
 ```
 
-</details>
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L309)
 
-<details>
-<summary><code>Updater.Install</code> in Updater.cs, lines 100-145</summary>
+## Vulkan: OBS game capture
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Updater.cs#L100-L145)
+**What it does:** Lets OBS 'Game Capture' record Vulkan games.
 
-```csharp
-/// <summary>Downloads, verifies and swaps the program file. Returns null when the new version is ready to start.</summary>
-public static string Install(UpdateInfo u, out string newExe)
-{
-    newExe = null;
-    try
-    {
-        if (u == null || !u.Ok || !u.Newer) return "There is no newer version to install.";
-        if (string.IsNullOrEmpty(u.ExeUrl)) return "The release has no IXC-PC-Ready.exe file attached.";
-        if (string.IsNullOrEmpty(u.HashUrl)) return "The release has no published SHA-256 file, so the download cannot be verified. Nothing was installed.";
-        if (!u.ExeUrl.StartsWith("https://github.com/", StringComparison.OrdinalIgnoreCase) || !u.HashUrl.StartsWith("https://github.com/", StringComparison.OrdinalIgnoreCase))
-            return "The download is not hosted on GitHub. Nothing was installed.";
+**What it does not do:** This app never blocks it. If something else switched it off, you can allow it again here. It does not affect DirectX capture.
 
-        string expected = Regex.Match(GetText(u.HashUrl), @"\b[0-9a-fA-F]{64}\b").Value.ToLowerInvariant();
-        if (expected.Length != 64) return "The published SHA-256 file is not valid. Nothing was installed.";
+**Undo:** Reset puts back what it was before this app.
 
-        string self = Assembly.GetExecutingAssembly().Location;
-        string dir = Path.GetDirectoryName(self);
-        string tmp = Path.Combine(dir, "IXC-PC-Ready.update.tmp");
-        using (WebResponse w = Req(u.ExeUrl).GetResponse())
-        using (Stream rs = w.GetResponseStream())
-        using (FileStream fs = new FileStream(tmp, FileMode.Create, FileAccess.Write))
-            rs.CopyTo(fs);
+**Exact change:**
 
-        string actual;
-        using (FileStream fs = File.OpenRead(tmp))
-        using (SHA256 sha = SHA256.Create())
-            actual = BitConverter.ToString(sha.ComputeHash(fs)).Replace("-", "").ToLowerInvariant();
-        if (actual != expected) { try { File.Delete(tmp); } catch { } return "The download does not match its published SHA-256, so it was discarded. Nothing was installed."; }
-
-        byte[] head = new byte[2];
-        using (FileStream fs = File.OpenRead(tmp)) fs.Read(head, 0, 2);
-        if (head[0] != 'M' || head[1] != 'Z') { try { File.Delete(tmp); } catch { } return "The download is not a Windows program. Nothing was installed."; }
-
-        // a running program cannot be overwritten but it can be renamed: keep the old one until the new one has started
-        string old = self + ".old";
-        if (File.Exists(old)) File.Delete(old);
-        File.Move(self, old);
-        try { File.Move(tmp, self); }
-        catch { File.Move(old, self); throw; }
-        newExe = self;
-        Log.Info("Updated to " + u.Tag + " (sha256 verified)");
-        return null;
-    }
-    catch (UnauthorizedAccessException) { return "Windows would not let the program file be replaced. Run the app as administrator and try again."; }
-    catch (Exception ex) { Log.Err("update install", ex); return "The update failed: " + ex.Message + " Your current version was not changed."; }
-}
+```
+HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
+    <this layer's .json> = 1 (blocked) or 0 (allowed)
 ```
 
-</details>
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L309)
 
-<details>
-<summary><code>Updater.TakeSingleInstance</code> in Updater.cs, lines 154-165</summary>
+## Vulkan: other add-on
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Updater.cs#L154-L165)
+**What it does:** An add-on this app does not recognise.
 
-```csharp
-/// <summary>
-/// One copy of the app at a time. After an update the old copy is still closing while the new one starts,
-/// so the new one waits for it instead of giving up. Null means another copy is running.
-/// </summary>
-public static System.Threading.Mutex TakeSingleInstance(string name, int waitMs)
-{
-    System.Threading.Mutex m = new System.Threading.Mutex(false, name);
-    try { if (m.WaitOne(waitMs)) return m; }
-    catch (System.Threading.AbandonedMutexException) { return m; }
-    m.Close();
-    return null;
-}
+**What it does not do:** This app does not change it.
+
+**Undo:** Nothing to undo.
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L309)
+
+## Vulkan: Overwolf overlay
+
+**What it does:** Lets Overwolf apps draw inside Vulkan games.
+
+**What it does not do:** Does not change DirectX games, and does not uninstall or sign out of anything. Overwolf apps will not show in those games.
+
+**Undo:** Switch it off, or Reset.
+
+**Exact change:**
+
+```
+HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
+    <this layer's .json> = 1 (blocked) or 0 (allowed)
 ```
 
-</details>
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L309)
 
-<details>
-<summary><code>AutoStart.Enable</code> in Feature_About.cs, lines 26-31</summary>
+## Vulkan: Rockstar overlay
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_About.cs#L26-L31)
+**What it does:** Draws the Rockstar menu inside Vulkan games.
 
-```csharp
-public static string Enable()
-{
-    string exe = Assembly.GetExecutingAssembly().Location;
-    Util.RunResult r = Util.Run("schtasks.exe", "/Create /TN \"" + TaskName + "\" /TR \"\\\"" + exe + "\\\" --tray\" /SC ONLOGON /RL HIGHEST /F", 20000);
-    return r.Code == 0 ? null : ((r.Out ?? "") + (r.Err ?? "")).Trim();
-}
+**What it does not do:** Does not change DirectX games, and does not uninstall or sign out of anything.
+
+**Undo:** Switch it off, or Reset.
+
+**Exact change:**
+
+```
+HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
+    <this layer's .json> = 1 (blocked) or 0 (allowed)
 ```
 
-</details>
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L309)
 
-<details>
-<summary><code>AutoStart.Disable</code> in Feature_About.cs, lines 33-37</summary>
+## Vulkan: RivaTuner
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_About.cs#L33-L37)
+**What it does:** Lets RivaTuner cap frames and show stats in Vulkan games.
 
-```csharp
-public static string Disable()
-{
-    Util.RunResult r = Util.Run("schtasks.exe", "/Delete /TN \"" + TaskName + "\" /F", 15000);
-    return r.Code == 0 ? null : ((r.Out ?? "") + (r.Err ?? "")).Trim();
-}
+**What it does not do:** This app never blocks it, so a frame cap is not lost by mistake.
+
+**Undo:** Nothing to undo.
+
+**Exact change:**
+
+```
+HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
+    <this layer's .json> = 1 (blocked) or 0 (allowed)
 ```
 
-</details>
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L309)
+
+## Vulkan: Steam overlay
+
+**What it does:** Draws Steam's in-game menu and chat inside Vulkan games.
+
+**What it does not do:** Does not change DirectX games, and does not uninstall or sign out of anything. Blocked, the Steam menu does not open in Vulkan games.
+
+**Undo:** Switch it off, or Reset.
+
+**Exact change:**
+
+```
+HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
+    <this layer's .json> = 1 (blocked) or 0 (allowed)
+```
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L309)
+
+## Vulkan: Steam shader cache (Fossilize)
+
+**What it does:** Records shaders so Steam can prepare them ahead of time and Vulkan games stutter less.
+
+**What it does not do:** It is not an overlay. Blocking it can add stutter, so Block all leaves it alone.
+
+**Undo:** Switch it off, or Reset.
+
+**Exact change:**
+
+```
+HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
+    <this layer's .json> = 1 (blocked) or 0 (allowed)
+```
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L309)
+
+## Vulkan: Ubisoft overlay
+
+**What it does:** Draws the Ubisoft Connect menu inside Vulkan games.
+
+**What it does not do:** Does not change DirectX games, and does not uninstall or sign out of anything.
+
+**Undo:** Switch it off, or Reset.
+
+**Exact change:**
+
+```
+HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
+    <this layer's .json> = 1 (blocked) or 0 (allowed)
+```
+
+[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L309)
+

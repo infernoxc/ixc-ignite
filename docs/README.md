@@ -1,30 +1,31 @@
-# What IXC PC Ready does to your PC
+# What IXC Ignite does to your PC
 
-Every option in the app has a **?** next to it. It says what the option does, what it does not do, how to undo it, and links to the page here with the exact registry values, commands and source code.
+Every option in the app has a **What exactly does this do?** box. It says what the option does, what it does not do, how to undo it, the exact change (registry values, commands), and links to the line of code that does it. These pages are generated from the same text (`IXC-Ignite.exe --helpdump docs`).
 
-| Page in the app | Options explained |
+| Page in the app | |
 |---|---|
-| [Dashboard](dashboard.md) | page overview |
-| [Processes](processes.md) | page overview |
-| [Game Mode](game-mode.md) | 22 |
-| [Clean and Optimize](clean.md) | 23 |
-| [Updates](updates.md) | 8 |
-| [Smart Tune](smart-tune.md) | 32 |
-| [App Profiles](app-profiles.md) | 7 |
-| [Game Overlays](game-overlays.md) | 20 |
-| [Taskbar](taskbar.md) | 22 |
-| [Installed Apps](installed-apps.md) | 4 |
-| [Startup and Services](startup.md) | 19 |
-| [Debloat](debloat.md) | 99 |
-| [Crash Center](crash-center.md) | 6 |
-| [About and Settings](settings.md) | 13 |
+| [Dashboard](dashboard.md) | |
+| [Game Boost](game-boost.md) | modes, options and the services it pauses |
+| [Smart Tune](smart-tune.md) | every setting with its exact change |
+| [App Profiles](app-profiles.md) | |
+| [Game Overlays](game-overlays.md) | |
+| [Processes](processes.md) | |
+| [Clean and Optimize](clean.md) | every item |
+| [Debloat](debloat.md) | every app and service |
+| [Startup and Services](startup.md) | |
+| [Taskbar](taskbar.md) | |
+| [Crash Center](crash-center.md) | |
+| [Install Apps](install.md) | |
+| [Updates](updates.md) | |
+| [Installed Apps](installed-apps.md) | |
+| [Settings and About](settings.md) | |
 
 ## Safety net
 
-- Before the first change you start in a session (a setting, a clean-up, an uninstall, Game Mode) the app makes a Windows restore point. If Windows cannot make one, it says so and asks before going on. App updates have their own restore point option. Scheduled and automatic runs do not make one.
-- Settings the app changes are saved first. The **Reset** buttons write the saved value back.
+- Every setting the app changes is saved first. The **Reset** buttons write the saved value back.
+- **Restore points are your choice.** Before the first tuning change of a session (Smart Tune, App Profiles, Debloat, Startup, page file, DNS) the app asks whether to make one, or always / never makes one, as you set in Settings. Cleaning, Game Boost, overlays, the taskbar and app installs never make one.
 - A reset cannot bring back deleted temporary files, reinstall a removed app by itself, or undo an installed update.
 
 ## How this is tested
 
-On every change, GitHub builds the app on a clean Windows Server machine, applies its reversible settings, resets them and compares Windows before and after ([the test](../tests/CleanMachineTest.cs), [the runs](https://github.com/infernoxc/ixc-pc-ready/actions)). Removing apps, installing updates and uninstalling programs are not run by that test. A test machine is not your PC: hardware, drivers and Windows editions differ, so keep the restore point switched on.
+On every change GitHub builds the app on two clean Windows machines and runs the unit tests, a headless click test of every page at four window sizes, three rounds of the functional test and two rounds of the clean-machine test (turn everything on, reset it, compare Windows before and after) ([the runs](https://github.com/infernoxc/ixc-pc-ready/actions)). A test machine is not your PC: hardware, drivers and Windows editions differ.

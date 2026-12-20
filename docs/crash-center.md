@@ -1,127 +1,52 @@
 # Crash Center
 
-[All pages](README.md) | [Download](https://github.com/infernoxc/ixc-pc-ready/releases/latest)
-
 Reads the last 30 days of Windows logs and explains crashes in plain words.
 
-**What it does not do:** It changes nothing and sends nothing anywhere.
+## Crashes by app
 
-**How to undo:** 
+**What it does:** Crash records grouped by program.
 
-## On this page
+**What it does not do:** Nothing is changed.
 
-**Sections of this page:** [Likely causes](#sec-likely-causes), [What looks mismatched on this PC](#sec-what-looks-mismatched-on-this-pc), [Crashes by app](#sec-crashes-by-app), [Events](#sec-events), [Log sources](#sec-log-sources), [Overlay software running now](#sec-overlay-software-running-now)
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
 
-[The code that makes the changes](#code)
+## Events
 
-## Sections of this page
+**What it does:** The individual log records.
 
-<a name="sec-likely-causes"></a>
-### Likely causes
+**What it does not do:** Nothing is changed.
 
-Ranked guesses from your logs and hardware.
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
 
-- **Does not:** They are guesses, not proof. Nothing is changed.
-- **Undo:** 
+## Likely causes
 
-<a name="sec-what-looks-mismatched-on-this-pc"></a>
-### What looks mismatched on this PC
+**What it does:** Ranked guesses from your logs and hardware.
 
-Hardware or settings worth checking.
+**What it does not do:** They are guesses, not proof. Nothing is changed.
 
-- **Does not:** Nothing is changed.
-- **Undo:** 
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
 
-<a name="sec-crashes-by-app"></a>
-### Crashes by app
+## Log sources
 
-Crash records grouped by program.
+**What it does:** Which Windows logs could be read.
 
-- **Does not:** Nothing is changed.
-- **Undo:** 
+**What it does not do:** Nothing is changed.
 
-<a name="sec-events"></a>
-### Events
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
 
-The individual log records.
+## Overlay software running now
 
-- **Does not:** Nothing is changed.
-- **Undo:** 
+**What it does:** Overlay programs found running.
 
-<a name="sec-log-sources"></a>
-### Log sources
+**What it does not do:** Nothing is closed.
 
-Which Windows logs could be read.
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
 
-- **Does not:** Nothing is changed.
-- **Undo:** 
+## What looks mismatched on this PC
 
-<a name="sec-overlay-software-running-now"></a>
-### Overlay software running now
+**What it does:** Hardware or settings worth checking.
 
-Overlay programs found running.
+**What it does not do:** Nothing is changed.
 
-- **Does not:** Nothing is closed.
-- **Undo:** 
+[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
 
-<a name="code"></a>
-## The code that makes the changes
-
-Copied from the source of version 1.3.0. Open a block to read it, or follow the link to the file on GitHub.
-
-<details>
-<summary><code>CrashKit.Query</code> in Feature_Crash.cs, lines 83-83</summary>
-
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Crash.cs#L83)
-
-```csharp
-static List<EventData> Query(string log, string xpath, int max) { return Query(null, log, xpath, max, log); }
-```
-
-</details>
-
-<details>
-<summary><code>CrashKit.Query</code> in Feature_Crash.cs, lines 85-120</summary>
-
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Crash.cs#L85-L120)
-
-```csharp
-static List<EventData> Query(CrashReport rep, string log, string xpath, int max, string label)
-{
-    List<EventData> l = new List<EventData>();
-    SourceStatus st = new SourceStatus(); st.Name = label;
-    if (rep != null) rep.Sources.Add(st);
-    try
-    {
-        EventLogQuery q = new EventLogQuery(log, PathType.LogName, xpath);
-        q.ReverseDirection = true;
-        using (EventLogReader r = new EventLogReader(q))
-        {
-            EventRecord e;
-            while ((e = r.ReadEvent()) != null && l.Count < max)
-            {
-                try
-                {
-                    EventData d = new EventData();
-                    d.Log = log; d.Record = e.RecordId ?? 0;
-                    d.Id = e.Id; d.Time = e.TimeCreated ?? DateTime.MinValue; d.Provider = e.ProviderName;
-                    foreach (EventProperty p in e.Properties) d.Props.Add(p.Value == null ? "" : p.Value.ToString());
-                    try { d.Text = e.FormatDescription(); } catch { }
-                    l.Add(d);
-                }
-                catch { }
-                finally { e.Dispose(); }
-            }
-        }
-    }
-    catch (Exception ex)
-    {
-        Log.Err("event query " + label, ex);
-        st.Error = ex is UnauthorizedAccessException ? "No permission. Run the app as administrator." : ex.Message;
-    }
-    st.Count = l.Count;
-    return l;
-}
-```
-
-</details>

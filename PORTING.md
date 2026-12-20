@@ -1,38 +1,34 @@
-# IXC PC Ready 2.0: Rust port (working notes)
+# IXC Ignite 2.0: the Rust rebuild of IXC PC Ready
 
-Goal: rebuild 1.3.0 (C#/WPF, now in `legacy-cs/`) entirely in Rust, same features, same safety, same data
-folder and `settings.ini` format (`C:\ProgramData\InFerNoxC\PC-Ready`), so saved originals from 1.x still reset.
+2.0 rebuilds 1.3.0 (C#/WPF, kept in `legacy-cs/`) entirely in Rust, renamed **IXC Ignite**, with the same
+data folder and `settings.ini` format (`C:\ProgramData\InFerNoxC\PC-Ready`), so originals saved by 1.x still reset.
 
-UI: eframe/egui (glow), one native exe, no web view. Windows APIs: winreg, wmi, windows, sysinfo.
-TLS: ureq + native-tls (SChannel, no C compiler needed).
+- UI: eframe/egui (glow), one native exe, Windows' Segoe UI font. Windows APIs: winreg, wmi, windows, sysinfo.
+- HTTPS: ureq with native-tls (SChannel). The TLS provider is set explicitly in `setup::agent()`.
+- Exe `IXC-Ignite.exe`, installed to `C:\Program Files\InFerNoxC\IXC Ignite`. The 1.x install (link, uninstall
+  entry, task, folder) is removed on first install. The updater accepts `IXC-Ignite.exe` or `IXC-PC-Ready.exe`
+  release assets with a `.sha256`, so 1.x copies update themselves to 2.0.
 
-Build check in the cloud: `cargo check --target x86_64-pc-windows-gnu` (no linker needed).
-Real build + tests: on the PC (`E:\IXC-PC-Ready-RS`, cargo 1.100) and GitHub Actions windows-latest.
+## Modules
 
-## Module map (Rust <- C#)
-- core.rs <- Core.cs (Brand, Paths, Log, Util.Run, Settings, history) + registry helpers   DONE
-- win.rs  <- DriveKit.cs, Native.cs bits, WMI helper                                        DONE
-- hw.rs   <- Hardware.cs                                                                    DONE
-- tune.rs <- Feature_Tune.cs TuneKit                                                        DONE (logic)
-- safety.rs <- Safety.cs (restore point, reset everything)                                  TODO
-- sensors.rs <- Sensors.cs, Monitor.cs (live load, temps, per-process GPU)                 TODO
-- game.rs <- Feature_Game.cs                                                                TODO
-- profiles.rs <- Feature_Profiles.cs, Feature_ProfExtras.cs                                 TODO
-- clean.rs <- Feature_Clean.cs                                                              TODO
-- debloat.rs <- Feature_Debloat.cs (apps + services SvcKit)                                 TODO
-- updates.rs <- Feature_Updates.cs, Feature_UpdExtras.cs, Feature_UpdProgress.cs            TODO
-- startup.rs <- Feature_Start.cs                                                            TODO
-- apps.rs <- Feature_Apps.cs, Leftovers.cs, OrphanScan.cs                                   TODO
-- crash.rs <- Feature_Crash.cs                                                              TODO
-- taskbar.rs <- Feature_Taskbar.cs                                                          TODO
-- dns.rs <- Feature_Dns.cs; pagefile.rs <- Feature_Pagefile.cs                              TODO
-- overlays.rs <- Feature_Overlays.cs                                                        TODO
-- about.rs/settings page <- Feature_About.cs                                                TODO
-- help.rs <- Help.cs, HelpText.cs (every option explained + GitHub code link)              TODO
-- installer.rs <- Installer.cs; updater.rs <- Updater.cs                                    TODO
-- selftest.rs <- FuncTest.cs + legacy-cs/tests/CleanMachineTest.cs                          TODO
-- ui/*.rs <- App.cs, UiKit.cs, Look.cs, Gauge.cs, Dialog.cs                                 TODO
+| Rust | From 1.x | What |
+|---|---|---|
+| core.rs | Core.cs | names, paths, log, settings.ini, PowerShell runner, registry helpers |
+| win.rs, hw.rs | DriveKit, Native, Hardware | Windows helpers, hardware and findings |
+| sensors.rs | Sensors, Monitor | PDH, NVML, D3DKMT, Afterburner/HWiNFO shared memory |
+| tune.rs | Feature_Tune | Smart Tune settings, levels, Best optimize |
+| game.rs, boost.rs | Feature_Game | Game Boost engine, per-game profiles, timer, standby cleaner, DSCP, game presets |
+| profiles.rs, games.rs | Feature_Profiles | App Profiles (IFEO, GPU preference, FSO, DPI) |
+| overlays.rs | Feature_Overlays | overlay categories, ACL blocks, Vulkan layers |
+| clean.rs, debloat.rs, startup.rs, taskbar.rs, dns.rs, pagefile.rs | matching features | |
+| updates.rs, apps.rs, crash.rs | Updates, Installed, Crash | winget, drivers, install catalog, leftovers, event logs |
+| setup.rs, safety.rs | Setup, Safety | install, autostart, updater, restore points, reset everything |
+| help.rs, help_data.rs | HelpText.cs | every option explained, with a link to its line of code |
+| selftest.rs | SelfTest, CleanMachineTest | `--selftest`, `--functest`, `--cleanmachine` |
+| ui/ | MainWindow + pages | 16 pages |
 
-## Saved-original keys (must stay identical)
-bk.<tweak>.<n> = V:<old> | ABSENT ; bk.plan = <guid> ; svcbk.* ; start0|* ; vk0|* ; tb0|* ; dpi0|* ;
-dns_backup ; pagefile_backup ; pagefile_changed ; gm_paused ; gm_toast_bk ; win_* (this-PC-only keys)
+## Command line
+
+`--selftest`, `--functest`, `--cleanmachine` (throw-away machines only, needs `IXC_CLEAN_MACHINE=1`),
+`--cleanup`, `--appupdate`, `--install`, `--uninstall [--quiet]`, `--helpdump <dir>`, `--version`,
+`--tray`, `--portable`, `--screenshots <dir>` and `--size WxH` (interface tests).

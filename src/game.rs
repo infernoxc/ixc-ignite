@@ -364,7 +364,7 @@ pub fn start_watcher() {
                 if act && live == 0 && saw && Settings::get_bool("gm_auto", true) {
                     gone_ticks += 1;
                     if gone_ticks == 1 {
-                        say("No game is running. Ending Game Mode in 6 seconds unless a game starts again.");
+                        say("No game is running. Ending Game Boost in 6 seconds unless a game starts again.");
                     }
                     if gone_ticks >= 6 {
                         gone_ticks = 0;
@@ -611,7 +611,7 @@ fn close_app(name: &str) -> Option<bool> {
 pub fn start(auto: bool) -> String {
     let _g = mode_lock().lock().unwrap_or_else(|e| e.into_inner());
     if active() {
-        return "Game Mode is already on.".into();
+        return "Game Boost is already on.".into();
     }
     let mut m = effective(&selected());
     if m.id == "auto" {
@@ -714,7 +714,7 @@ pub fn start(auto: bool) -> String {
         quiet_on();
     }
     match crate::boost::hold_timer(true) {
-        Some(ms) => say(format!("Timer: system timer held at {ms:.2} ms while Game Mode is on{}", if crate::boost::global_timer_requests_on() { "" } else { " (Windows 11 keeps it for this app only until 'Honour game timer requests' is on in Smart Tune)" })),
+        Some(ms) => say(format!("Timer: system timer held at {ms:.2} ms while Game Boost is on{}", if crate::boost::global_timer_requests_on() { "" } else { " (Windows 11 keeps it for this app only until 'Honour game timer requests' is on in Smart Tune)" })),
         None => say("Timer: Windows did not accept the finer timer request"),
     }
     if let Some(w) = crate::boost::refresh_warning() {
@@ -739,7 +739,7 @@ pub fn start(auto: bool) -> String {
         s.summary.clone()
     };
     Settings::set_bool("gm_active", true);
-    say(format!("Game Mode is on. {summary}"));
+    say(format!("Game Boost is on. {summary}"));
     match current_game() {
         Some(d) => apply_to_game(&d),
         None => say("Waiting for a game to start..."),
@@ -796,9 +796,9 @@ fn hms(secs: i64) -> String {
 pub fn end() -> String {
     let _g = mode_lock().lock().unwrap_or_else(|e| e.into_inner());
     if !active() {
-        return "Game Mode is off.".into();
+        return "Game Boost is off.".into();
     }
-    say("Ending Game Mode");
+    say("Ending Game Boost");
     let mut n = 0;
     let mut not_back = vec![];
     for s in split_list(&Settings::get("gm_paused", "")) {
@@ -816,7 +816,7 @@ pub fn end() -> String {
     let mut s = st().lock().unwrap();
     let since = s.since.unwrap_or_else(chrono::Local::now);
     let dur = (chrono::Local::now() - since).num_seconds().max(0);
-    let title = s.run.as_ref().map(|m| m.title).unwrap_or("Game Mode");
+    let title = s.run.as_ref().map(|m| m.title).unwrap_or("Game Boost");
     let mut r = String::new();
     r += &format!("Last session: {}, {} mode, lasted {}\n", since.format("%d %b %H:%M"), title, hms(dur));
     r += &if s.peak_name.is_empty() {
@@ -877,7 +877,7 @@ pub fn end() -> String {
     let summary = s.summary.clone();
     drop(s);
     Settings::set_bool("gm_active", false);
-    say(format!("Game Mode is off. {summary}"));
+    say(format!("Game Boost is off. {summary}"));
     summary
 }
 
