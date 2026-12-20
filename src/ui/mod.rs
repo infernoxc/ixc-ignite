@@ -966,7 +966,7 @@ mod click_tests {
         let t = Instant::now();
         while t.elapsed() < Duration::from_secs(secs) {
             frames(h, 5);
-            if h.query_by_label_contains(text).is_some() {
+            if h.query_all_by_label_contains(text).next().is_some() {
                 return true;
             }
         }
@@ -1024,6 +1024,6 @@ mod click_tests {
         frames(&mut h, 10);
         std::thread::sleep(Duration::from_secs(2));
         assert_eq!(t.current(), before, "Cancel still changed the setting");
-        assert!(h.query_by_label_contains("Make restore point, then apply").is_none(), "the question did not close");
+        assert!(h.query_all_by_label_contains("Make restore point, then apply").next().is_none(), "the question did not close");
     }
 }
