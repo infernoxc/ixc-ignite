@@ -16,7 +16,7 @@ Removes Store apps and disables services you do not need.
 Remove-AppxPackage -Package <full name of *AmazonAlexa*>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Disney+
 
@@ -32,7 +32,7 @@ Remove-AppxPackage -Package <full name of *AmazonAlexa*>
 Remove-AppxPackage -Package <full name of *Disney*>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Facebook
 
@@ -48,7 +48,7 @@ Remove-AppxPackage -Package <full name of *Disney*>
 Remove-AppxPackage -Package <full name of *Facebook*>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Hulu
 
@@ -64,7 +64,7 @@ Remove-AppxPackage -Package <full name of *Facebook*>
 Remove-AppxPackage -Package <full name of *Hulu*>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Instagram
 
@@ -80,7 +80,7 @@ Remove-AppxPackage -Package <full name of *Hulu*>
 Remove-AppxPackage -Package <full name of *Instagram*>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## LinkedIn
 
@@ -96,7 +96,7 @@ Remove-AppxPackage -Package <full name of *Instagram*>
 Remove-AppxPackage -Package <full name of *LinkedIn*>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Netflix
 
@@ -112,7 +112,7 @@ Remove-AppxPackage -Package <full name of *LinkedIn*>
 Remove-AppxPackage -Package <full name of *Netflix*>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Prime Video
 
@@ -128,7 +128,7 @@ Remove-AppxPackage -Package <full name of *Netflix*>
 Remove-AppxPackage -Package <full name of *PrimeVideo*>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Spotify (Store version)
 
@@ -144,7 +144,7 @@ Remove-AppxPackage -Package <full name of *PrimeVideo*>
 Remove-AppxPackage -Package <full name of *SpotifyMusic*>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## TikTok
 
@@ -160,7 +160,7 @@ Remove-AppxPackage -Package <full name of *SpotifyMusic*>
 Remove-AppxPackage -Package <full name of *TikTok*>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Twitter / X
 
@@ -176,7 +176,7 @@ Remove-AppxPackage -Package <full name of *TikTok*>
 Remove-AppxPackage -Package <full name of *Twitter*>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Clipchamp video editor
 
@@ -192,7 +192,7 @@ Remove-AppxPackage -Package <full name of *Twitter*>
 Remove-AppxPackage -Package <full name of Clipchamp.Clipchamp>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Microsoft Teams (personal, new)
 
@@ -208,7 +208,7 @@ Remove-AppxPackage -Package <full name of Clipchamp.Clipchamp>
 Remove-AppxPackage -Package <full name of MSTeams>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## 3D Builder
 
@@ -224,7 +224,7 @@ Remove-AppxPackage -Package <full name of MSTeams>
 Remove-AppxPackage -Package <full name of Microsoft.3DBuilder>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Cortana
 
@@ -240,7 +240,7 @@ Remove-AppxPackage -Package <full name of Microsoft.3DBuilder>
 Remove-AppxPackage -Package <full name of Microsoft.549981C3F5F10>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Money
 
@@ -256,7 +256,7 @@ Remove-AppxPackage -Package <full name of Microsoft.549981C3F5F10>
 Remove-AppxPackage -Package <full name of Microsoft.BingFinance>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## News
 
@@ -272,7 +272,7 @@ Remove-AppxPackage -Package <full name of Microsoft.BingFinance>
 Remove-AppxPackage -Package <full name of Microsoft.BingNews>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Bing search app
 
@@ -288,7 +288,7 @@ Remove-AppxPackage -Package <full name of Microsoft.BingNews>
 Remove-AppxPackage -Package <full name of Microsoft.BingSearch>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Sports
 
@@ -304,7 +304,7 @@ Remove-AppxPackage -Package <full name of Microsoft.BingSearch>
 Remove-AppxPackage -Package <full name of Microsoft.BingSports>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Weather
 
@@ -320,7 +320,7 @@ Remove-AppxPackage -Package <full name of Microsoft.BingSports>
 Remove-AppxPackage -Package <full name of Microsoft.BingWeather>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Copilot app
 
@@ -336,7 +336,7 @@ Remove-AppxPackage -Package <full name of Microsoft.BingWeather>
 Remove-AppxPackage -Package <full name of Microsoft.Copilot>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Xbox app
 
@@ -352,7 +352,7 @@ Remove-AppxPackage -Package <full name of Microsoft.Copilot>
 Remove-AppxPackage -Package <full name of Microsoft.GamingApp>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Get Help
 
@@ -368,7 +368,7 @@ Remove-AppxPackage -Package <full name of Microsoft.GamingApp>
 Remove-AppxPackage -Package <full name of Microsoft.GetHelp>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Tips
 
@@ -384,7 +384,7 @@ Remove-AppxPackage -Package <full name of Microsoft.GetHelp>
 Remove-AppxPackage -Package <full name of Microsoft.Getstarted>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## 3D Viewer
 
@@ -400,7 +400,7 @@ Remove-AppxPackage -Package <full name of Microsoft.Getstarted>
 Remove-AppxPackage -Package <full name of Microsoft.Microsoft3DViewer>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Microsoft 365 (Office) hub
 
@@ -416,7 +416,7 @@ Remove-AppxPackage -Package <full name of Microsoft.Microsoft3DViewer>
 Remove-AppxPackage -Package <full name of Microsoft.MicrosoftOfficeHub>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Solitaire and casual games
 
@@ -432,7 +432,7 @@ Remove-AppxPackage -Package <full name of Microsoft.MicrosoftOfficeHub>
 Remove-AppxPackage -Package <full name of Microsoft.MicrosoftSolitaireCollection>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Sticky Notes
 
@@ -448,7 +448,7 @@ Remove-AppxPackage -Package <full name of Microsoft.MicrosoftSolitaireCollection
 Remove-AppxPackage -Package <full name of Microsoft.MicrosoftStickyNotes>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Mixed Reality Portal
 
@@ -464,7 +464,7 @@ Remove-AppxPackage -Package <full name of Microsoft.MicrosoftStickyNotes>
 Remove-AppxPackage -Package <full name of Microsoft.MixedReality.Portal>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## New Outlook
 
@@ -480,7 +480,7 @@ Remove-AppxPackage -Package <full name of Microsoft.MixedReality.Portal>
 Remove-AppxPackage -Package <full name of Microsoft.OutlookForWindows>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## People
 
@@ -496,7 +496,7 @@ Remove-AppxPackage -Package <full name of Microsoft.OutlookForWindows>
 Remove-AppxPackage -Package <full name of Microsoft.People>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Power Automate
 
@@ -512,7 +512,7 @@ Remove-AppxPackage -Package <full name of Microsoft.People>
 Remove-AppxPackage -Package <full name of Microsoft.PowerAutomateDesktop>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Print 3D
 
@@ -528,7 +528,7 @@ Remove-AppxPackage -Package <full name of Microsoft.PowerAutomateDesktop>
 Remove-AppxPackage -Package <full name of Microsoft.Print3D>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Skype
 
@@ -544,7 +544,7 @@ Remove-AppxPackage -Package <full name of Microsoft.Print3D>
 Remove-AppxPackage -Package <full name of Microsoft.SkypeApp>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Microsoft To Do
 
@@ -560,7 +560,7 @@ Remove-AppxPackage -Package <full name of Microsoft.SkypeApp>
 Remove-AppxPackage -Package <full name of Microsoft.Todos>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Copilot provider
 
@@ -576,7 +576,7 @@ Remove-AppxPackage -Package <full name of Microsoft.Todos>
 Remove-AppxPackage -Package <full name of Microsoft.Windows.Ai.Copilot.Provider>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Dev Home
 
@@ -592,7 +592,7 @@ Remove-AppxPackage -Package <full name of Microsoft.Windows.Ai.Copilot.Provider>
 Remove-AppxPackage -Package <full name of Microsoft.Windows.DevHome>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Feedback Hub
 
@@ -608,7 +608,7 @@ Remove-AppxPackage -Package <full name of Microsoft.Windows.DevHome>
 Remove-AppxPackage -Package <full name of Microsoft.WindowsFeedbackHub>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Maps
 
@@ -624,7 +624,7 @@ Remove-AppxPackage -Package <full name of Microsoft.WindowsFeedbackHub>
 Remove-AppxPackage -Package <full name of Microsoft.WindowsMaps>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Xbox sign-in UI
 
@@ -640,7 +640,7 @@ Remove-AppxPackage -Package <full name of Microsoft.WindowsMaps>
 Remove-AppxPackage -Package <full name of Microsoft.Xbox.TCUI>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Xbox Console Companion
 
@@ -656,7 +656,7 @@ Remove-AppxPackage -Package <full name of Microsoft.Xbox.TCUI>
 Remove-AppxPackage -Package <full name of Microsoft.XboxApp>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Xbox Game overlay
 
@@ -672,7 +672,7 @@ Remove-AppxPackage -Package <full name of Microsoft.XboxApp>
 Remove-AppxPackage -Package <full name of Microsoft.XboxGameOverlay>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Xbox Game Bar
 
@@ -688,7 +688,7 @@ Remove-AppxPackage -Package <full name of Microsoft.XboxGameOverlay>
 Remove-AppxPackage -Package <full name of Microsoft.XboxGamingOverlay>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Xbox speech overlay
 
@@ -704,7 +704,7 @@ Remove-AppxPackage -Package <full name of Microsoft.XboxGamingOverlay>
 Remove-AppxPackage -Package <full name of Microsoft.XboxSpeechToTextOverlay>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Phone Link
 
@@ -720,7 +720,7 @@ Remove-AppxPackage -Package <full name of Microsoft.XboxSpeechToTextOverlay>
 Remove-AppxPackage -Package <full name of Microsoft.YourPhone>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Media Player
 
@@ -736,7 +736,7 @@ Remove-AppxPackage -Package <full name of Microsoft.YourPhone>
 Remove-AppxPackage -Package <full name of Microsoft.ZuneMusic>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Movies and TV
 
@@ -752,7 +752,7 @@ Remove-AppxPackage -Package <full name of Microsoft.ZuneMusic>
 Remove-AppxPackage -Package <full name of Microsoft.ZuneVideo>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Mail and Calendar (old)
 
@@ -768,7 +768,7 @@ Remove-AppxPackage -Package <full name of Microsoft.ZuneVideo>
 Remove-AppxPackage -Package <full name of Microsoft.windowscommunicationsapps>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Microsoft Family
 
@@ -784,7 +784,7 @@ Remove-AppxPackage -Package <full name of Microsoft.windowscommunicationsapps>
 Remove-AppxPackage -Package <full name of MicrosoftCorporationII.MicrosoftFamily>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Microsoft Teams (personal)
 
@@ -800,7 +800,7 @@ Remove-AppxPackage -Package <full name of MicrosoftCorporationII.MicrosoftFamily
 Remove-AppxPackage -Package <full name of MicrosoftTeams>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Widgets (Windows Web Experience Pack)
 
@@ -816,7 +816,7 @@ Remove-AppxPackage -Package <full name of MicrosoftTeams>
 Remove-AppxPackage -Package <full name of MicrosoftWindows.Client.WebExperience>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Candy Crush and King games
 
@@ -832,7 +832,7 @@ Remove-AppxPackage -Package <full name of MicrosoftWindows.Client.WebExperience>
 Remove-AppxPackage -Package <full name of king.com.*>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Bluetooth Audio Gateway
 
@@ -849,7 +849,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\BTAGService
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Connected User Experiences and Telemetry
 
@@ -866,7 +866,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\DiagTrack
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Function Discovery Resource Publication
 
@@ -883,7 +883,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\FDResPub
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Fax
 
@@ -900,7 +900,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\Fax
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Downloaded Maps Manager
 
@@ -917,7 +917,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\MapsBroker
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Program Compatibility Assistant
 
@@ -934,7 +934,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\PcaSvc
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Phone Service
 
@@ -951,7 +951,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\PhoneSvc
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Printer Extensions and Notifications
 
@@ -968,7 +968,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\PrintNotify
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Routing and Remote Access
 
@@ -985,7 +985,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\RemoteAccess
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Remote Registry
 
@@ -1002,7 +1002,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\RemoteRegistry
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Retail Demo Service
 
@@ -1019,7 +1019,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\RetailDemo
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Smart Card
 
@@ -1036,7 +1036,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\SCardSvr
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## SSDP Discovery
 
@@ -1053,7 +1053,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\SSDPSRV
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Smart Card Device Enumeration
 
@@ -1070,7 +1070,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\ScDeviceEnum
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Sensor Service
 
@@ -1087,7 +1087,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\SensorService
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Sensor Monitoring Service
 
@@ -1104,7 +1104,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\SensrSvc
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Remote Desktop Configuration
 
@@ -1121,7 +1121,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\SessionEnv
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Internet Connection Sharing
 
@@ -1138,7 +1138,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\SharedAccess
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Print Spooler
 
@@ -1155,7 +1155,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\Spooler
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Touch Keyboard and Handwriting Panel
 
@@ -1172,7 +1172,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\TabletInputService
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Remote Desktop Services
 
@@ -1189,7 +1189,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\TermService
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Remote Desktop port redirector
 
@@ -1206,7 +1206,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\UmRdpService
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Wi-Fi Direct Services Connection Manager
 
@@ -1223,7 +1223,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\WFDSConMgrSvc
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Windows Media Player Network Sharing
 
@@ -1240,7 +1240,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\WMPNetworkSvc
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Windows Search indexer
 
@@ -1257,7 +1257,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\WSearch
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Wallet Service
 
@@ -1274,7 +1274,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\WalletService
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Windows Error Reporting
 
@@ -1291,7 +1291,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\WerSvc
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Windows Remote Management
 
@@ -1308,7 +1308,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\WinRM
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Parental Controls
 
@@ -1325,7 +1325,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\WpcMonSvc
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Xbox Live Auth Manager
 
@@ -1342,7 +1342,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\XblAuthManager
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Xbox Live Game Save
 
@@ -1359,7 +1359,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\XblGameSave
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Xbox Accessory Management
 
@@ -1376,7 +1376,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\XboxGipSvc
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Xbox Live Networking
 
@@ -1393,7 +1393,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\XboxNetApiSvc
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Bluetooth Support Service
 
@@ -1410,7 +1410,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\bthserv
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Diagnostics Hub collector
 
@@ -1427,7 +1427,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\diagnosticshub.standardcollector.service
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## WAP push message routing
 
@@ -1444,7 +1444,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\dmwappushservice
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Windows Mobile Hotspot Service
 
@@ -1461,7 +1461,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\icssvc
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Geolocation Service
 
@@ -1478,7 +1478,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\lfsvc
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Link-Layer Topology Discovery Mapper
 
@@ -1495,7 +1495,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\lltdsvc
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## UPnP Device Host
 
@@ -1512,7 +1512,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\upnphost
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Hyper-V Heartbeat
 
@@ -1529,7 +1529,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\vmicheartbeat
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Hyper-V Data Exchange
 
@@ -1546,7 +1546,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\vmickvpexchange
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Hyper-V Remote Desktop Virtualization
 
@@ -1563,7 +1563,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\vmicrdv
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Hyper-V Guest Shutdown
 
@@ -1580,7 +1580,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\vmicshutdown
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Hyper-V Time Synchronization
 
@@ -1597,7 +1597,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\vmictimesync
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 
 ## Windows Insider Service
 
@@ -1614,5 +1614,5 @@ HKLM\SYSTEM\CurrentControlSet\Services\wisvc
     Start = 4 (Disabled), then the service is stopped
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L332)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L332)
 

@@ -10,5 +10,5 @@ Stops chosen launcher overlays from loading into games.
 
 **Undo:** Allow it again with the same switch.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L66)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/overlays.rs#L66)
 

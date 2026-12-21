@@ -4,12 +4,17 @@
 
 # IXC Ignite
 
-**A free, open-source game booster and PC toolkit for Windows gamers and streamers.**<br>
+**A free, open-source game booster and PC toolkit for Windows gamers and streamers, written in Rust.**<br>
 Made by [InFerNoxC](https://github.com/infernoxc). Formerly *IXC PC Ready*.
 
-<a href="https://github.com/infernoxc/ixc-pc-ready/releases/latest/download/IXC-Ignite.exe"><img src="docs/download.svg" width="440" alt="Download IXC Ignite"></a>
+<a href="https://github.com/infernoxc/ixc-ignite/releases/latest"><img src="https://img.shields.io/github/v/release/infernoxc/ixc-ignite?label=newest%20version&color=ff621f" alt="Newest version"></a>
+<img src="https://img.shields.io/badge/built%20with-Rust-dea584?logo=rust&logoColor=white" alt="Built with Rust">
+<img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4?logo=windows&logoColor=white" alt="Windows 10 and 11">
+<a href="https://github.com/infernoxc/ixc-ignite/actions"><img src="https://github.com/infernoxc/ixc-ignite/actions/workflows/release.yml/badge.svg?branch=main" alt="Build and test"></a>
 
-[All versions and checksums](https://github.com/infernoxc/ixc-pc-ready/releases) | [Every option explained](docs/README.md)
+<a href="https://github.com/infernoxc/ixc-ignite/releases/latest/download/IXC-Ignite.exe"><img src="docs/download.svg" width="440" alt="Download IXC Ignite"></a>
+
+[All versions and checksums](https://github.com/infernoxc/ixc-ignite/releases) | [Every option explained](docs/README.md)
 
 </div>
 
@@ -57,7 +62,7 @@ Start on **Quick Setup**: pick how you use the PC (competitive, gaming and strea
 
 ## How it is tested
 
-Every push is built and tested on two clean Windows machines on GitHub ([the runs](https://github.com/infernoxc/ixc-pc-ready/actions)):
+Every push is built and tested on two clean Windows machines on GitHub ([the runs](https://github.com/infernoxc/ixc-ignite/actions)):
 
 - unit tests, including checks that no two pages ever own the same Windows value;
 - a headless click test that opens every page at four window sizes (full, snapped to half the screen, the smallest size and full HD) and presses the safe buttons, and checks that a tuning change asks about a restore point and that *Cancel* changes nothing;
@@ -65,6 +70,10 @@ Every push is built and tested on two clean Windows machines on GitHub ([the run
 - the clean-machine test, twice: turns on every Smart Tune setting, disables every listed service and changes every taskbar item, resets them all, and compares Windows before and after.
 
 Run them yourself: `IXC-Ignite.exe --selftest` (read only) and `IXC-Ignite.exe --functest`.
+
+## Built in Rust
+
+IXC Ignite is a native Rust program (egui for the interface, the `windows` crate for Windows APIs): one 14 MB file, no .NET, no Electron, no installer runtime, about 0.1% CPU and 110 MB RAM while open.
 
 ## Build from source
 

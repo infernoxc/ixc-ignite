@@ -17,7 +17,7 @@ HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize
     ColorPrevalence (DWORD): 0 = Off, 1 = On
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/taskbar.rs#L48)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/taskbar.rs#L48)
 
 ## Icon position
 
@@ -34,7 +34,7 @@ HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
     TaskbarAl (DWORD): 0 = Left, 1 = Centre
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/taskbar.rs#L35)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/taskbar.rs#L35)
 
 ## Hide the taskbar automatically
 
@@ -50,7 +50,7 @@ HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
 The Windows taskbar call SHAppBarMessage(ABM_SETSTATE) with ABS_AUTOHIDE.
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/taskbar.rs#L38)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/taskbar.rs#L38)
 
 ## Unread badges on buttons
 
@@ -67,7 +67,7 @@ HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
     TaskbarBadges (DWORD): 0 = Off, 1 = On
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/taskbar.rs#L40)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/taskbar.rs#L40)
 
 ## Taskbar and Start colour
 
@@ -84,7 +84,7 @@ HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize
     SystemUsesLightTheme (DWORD): 0 = Dark, 1 = Light
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/taskbar.rs#L47)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/taskbar.rs#L47)
 
 ## Group the buttons of one app
 
@@ -101,7 +101,7 @@ HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
     TaskbarGlomLevel (DWORD): 0 = Always, 1 = When full, 2 = Never
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/taskbar.rs#L39)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/taskbar.rs#L39)
 
 ## Show desktop corner
 
@@ -118,7 +118,7 @@ HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
     TaskbarSd (DWORD): 0 = Off, 1 = On
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/taskbar.rs#L44)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/taskbar.rs#L44)
 
 ## End task in the right-click menu
 
@@ -135,7 +135,7 @@ HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TaskbarDevelope
     TaskbarEndTask (DWORD): 0 = Off, 1 = On
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/taskbar.rs#L42)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/taskbar.rs#L42)
 
 ## Flashing buttons
 
@@ -152,7 +152,7 @@ HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
     TaskbarFlashing (DWORD): 0 = Off, 1 = On
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/taskbar.rs#L41)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/taskbar.rs#L41)
 
 ## Where app buttons appear
 
@@ -169,7 +169,7 @@ HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
     MMTaskbarMode (DWORD): 0 = All taskbars, 1 = Main and its screen, 2 = Its screen only
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/taskbar.rs#L46)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/taskbar.rs#L46)
 
 ## Taskbar on every screen
 
@@ -186,7 +186,7 @@ HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
     MMTaskbarEnabled (DWORD): 0 = Main only, 1 = Every screen
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/taskbar.rs#L45)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/taskbar.rs#L45)
 
 ## Search
 
@@ -203,7 +203,7 @@ HKCU\Software\Microsoft\Windows\CurrentVersion\Search
     SearchboxTaskbarMode (DWORD): 0 = Hidden, 1 = Icon only, 2 = Search box
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/taskbar.rs#L36)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/taskbar.rs#L36)
 
 ## Seconds in the clock
 
@@ -220,7 +220,7 @@ HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
     ShowSecondsInSystemClock (DWORD): 0 = Off, 1 = On
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/taskbar.rs#L43)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/taskbar.rs#L43)
 
 ## Task view button
 
@@ -237,7 +237,7 @@ HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
     ShowTaskViewButton (DWORD): 0 = Hide, 1 = Show
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/taskbar.rs#L37)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/taskbar.rs#L37)
 
 ## Classic style
 
@@ -261,7 +261,7 @@ Show desktop corner = On
 Hide the taskbar automatically = Off
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/taskbar.rs#L53)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/taskbar.rs#L53)
 
 ## Clean style
 
@@ -284,7 +284,7 @@ Seconds in the clock = Off
 Show desktop corner = On
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/taskbar.rs#L54)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/taskbar.rs#L54)
 
 ## Gaming style
 
@@ -306,7 +306,7 @@ Flashing buttons = Off
 End task in the right-click menu = On
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/taskbar.rs#L55)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/taskbar.rs#L55)
 
 ## Windows 11 style
 
@@ -330,5 +330,5 @@ Show desktop corner = On
 Hide the taskbar automatically = Off
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/taskbar.rs#L52)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/taskbar.rs#L52)
 

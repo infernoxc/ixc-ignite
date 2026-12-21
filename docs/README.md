@@ -28,4 +28,4 @@ Every option in the app has a **What exactly does this do?** box. It says what t
 
 ## How this is tested
 
-On every change GitHub builds the app on two clean Windows machines and runs the unit tests, a headless click test of every page at four window sizes, three rounds of the functional test and two rounds of the clean-machine test (turn everything on, reset it, compare Windows before and after) ([the runs](https://github.com/infernoxc/ixc-pc-ready/actions)). A test machine is not your PC: hardware, drivers and Windows editions differ.
+On every change GitHub builds the app on two clean Windows machines and runs the unit tests, a headless click test of every page at four window sizes, three rounds of the functional test and two rounds of the clean-machine test (turn everything on, reset it, compare Windows before and after) ([the runs](https://github.com/infernoxc/ixc-ignite/actions)). A test machine is not your PC: hardware, drivers and Windows editions differ.

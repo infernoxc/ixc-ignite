@@ -1,11 +1,11 @@
 [package]
-name = "ixc-pc-ready"
-version = "2.0.1"
+name = "ixc-ignite"
+version = "2.0.2"
 edition = "2024"
 description = "IXC Ignite - game boost, tuning and cleanup for Windows gamers"
 authors = ["InFerNoxC"]
 license = "MIT"
-repository = "https://github.com/infernoxc/ixc-pc-ready"
+repository = "https://github.com/infernoxc/ixc-ignite"
 build = "build.rs"
 
 [[bin]]

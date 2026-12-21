@@ -16,7 +16,7 @@ App settings, updating the app itself, and backup of your choices.
 Remove-AppxPackage -Package <full package name>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/debloat.rs#L190)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/debloat.rs#L190)
 
 ## Block all overlays
 
@@ -26,7 +26,7 @@ Remove-AppxPackage -Package <full package name>
 
 **Undo:** Allow all again.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Find all leftovers
 
@@ -36,7 +36,7 @@ Remove-AppxPackage -Package <full package name>
 
 **Undo:** Files: Recycle Bin. Registry: double-click the saved .reg file.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Recommended priorities
 
@@ -46,7 +46,7 @@ Remove-AppxPackage -Package <full package name>
 
 **Undo:** Reset to original, per program.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Reset everything this app changed
 
@@ -56,7 +56,7 @@ Remove-AppxPackage -Package <full package name>
 
 **Undo:** Apply the settings again, or use System Restore.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/safety.rs#L57)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/safety.rs#L57)
 
 ## Set up all my games
 
@@ -66,7 +66,7 @@ Remove-AppxPackage -Package <full package name>
 
 **Undo:** Reset to original, per program.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/profiles.rs#L465)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/profiles.rs#L465)
 
 ## Open StartAllBack settings
 
@@ -76,7 +76,7 @@ Remove-AppxPackage -Package <full package name>
 
 **Undo:** Nothing to undo.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Restart taskbar
 
@@ -86,7 +86,7 @@ Remove-AppxPackage -Package <full package name>
 
 **Undo:** Nothing to undo.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Folder leftover
 
@@ -96,7 +96,7 @@ Remove-AppxPackage -Package <full package name>
 
 **Undo:** Restore it from the Recycle Bin.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/apps.rs#L269)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/apps.rs#L269)
 
 ## Registry leftover
 
@@ -106,7 +106,7 @@ Remove-AppxPackage -Package <full package name>
 
 **Undo:** Double-click the saved .reg file.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/apps.rs#L269)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/apps.rs#L269)
 
 ## Shortcut leftover
 
@@ -116,7 +116,7 @@ Remove-AppxPackage -Package <full package name>
 
 **Undo:** Restore it from the Recycle Bin.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/apps.rs#L269)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/apps.rs#L269)
 
 ## Discord overlay
 
@@ -133,7 +133,7 @@ Deny 'execute' on the overlay's DLL files for signed-in users:
 icacls "<file>.dll" /deny *S-1-5-4:(X)     undo: icacls "<file>.dll" /remove:d *S-1-5-4
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L66)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/overlays.rs#L66)
 
 ## EA app overlay
 
@@ -150,7 +150,7 @@ Deny 'execute' on the overlay's DLL files for signed-in users:
 icacls "<file>.dll" /deny *S-1-5-4:(X)     undo: icacls "<file>.dll" /remove:d *S-1-5-4
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L66)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/overlays.rs#L66)
 
 ## Epic overlay
 
@@ -167,7 +167,7 @@ Deny 'execute' on the overlay's DLL files for signed-in users:
 icacls "<file>.dll" /deny *S-1-5-4:(X)     undo: icacls "<file>.dll" /remove:d *S-1-5-4
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L66)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/overlays.rs#L66)
 
 ## Steam overlay
 
@@ -184,7 +184,7 @@ Deny 'execute' on the overlay's DLL files for signed-in users:
 icacls "<file>.dll" /deny *S-1-5-4:(X)     undo: icacls "<file>.dll" /remove:d *S-1-5-4
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L66)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/overlays.rs#L66)
 
 ## Ubisoft overlay
 
@@ -201,7 +201,7 @@ Deny 'execute' on the overlay's DLL files for signed-in users:
 icacls "<file>.dll" /deny *S-1-5-4:(X)     undo: icacls "<file>.dll" /remove:d *S-1-5-4
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L66)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/overlays.rs#L66)
 
 ## CPU priority
 
@@ -218,7 +218,7 @@ HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\<
     CpuPriorityClass = 1 Low, 5 Below normal, 2 Normal, 6 Above normal, 3 High
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/profiles.rs#L465)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/profiles.rs#L465)
 
 ## Disk priority (I/O)
 
@@ -235,7 +235,7 @@ HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\<
     IoPriority = 1 Low, 2 Normal, 3 High
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/profiles.rs#L465)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/profiles.rs#L465)
 
 ## Fullscreen optimizations
 
@@ -252,7 +252,7 @@ HKCU\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers
     <program path> = ~ DISABLEDXMAXIMIZEDWINDOWEDMODE
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/profiles.rs#L465)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/profiles.rs#L465)
 
 ## Graphics card
 
@@ -269,7 +269,7 @@ HKCU\Software\Microsoft\DirectX\UserGpuPreferences
     <program path> = GpuPreference=1; (power saving) or 2; (high performance)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/profiles.rs#L465)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/profiles.rs#L465)
 
 ## High DPI scaling override
 
@@ -286,7 +286,7 @@ HKCU\...\AppCompatFlags\Layers
     <program path> = ~ HIGHDPIAWARE (Application), DPIUNAWARE (System), GDIDPISCALING DPIUNAWARE (Enhanced)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/profiles.rs#L465)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/profiles.rs#L465)
 
 ## Automatic app updates
 
@@ -302,7 +302,7 @@ HKCU\...\AppCompatFlags\Layers
 Task Scheduler task running IXC-Ignite.exe --appupdate; each app: winget upgrade --id <id> --exact --silent
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Background services from installed apps
 
@@ -318,7 +318,7 @@ Task Scheduler task running IXC-Ignite.exe --appupdate; each app: winget upgrade
 sc config "<service>" start= demand   (on: start= auto)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Backup and restore
 
@@ -328,7 +328,7 @@ sc config "<service>" start= demand   (on: start= auto)
 
 **Undo:** Importing keeps a backup of the current settings.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Behaviour
 
@@ -336,7 +336,7 @@ sc config "<service>" start= demand   (on: start= auto)
 
 **What it does not do:** Both are off until you turn them on.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Driver updates from Windows Update
 
@@ -352,7 +352,7 @@ sc config "<service>" start= demand   (on: start= auto)
 Microsoft.Update.Session: search drivers, download, install
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Files
 
@@ -360,7 +360,7 @@ Microsoft.Update.Session: search drivers, download, install
 
 **What it does not do:** It is text only.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Needs attention
 
@@ -368,7 +368,7 @@ Microsoft.Update.Session: search drivers, download, install
 
 **What it does not do:** It does not fix them by itself.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Optional Windows services
 
@@ -384,7 +384,7 @@ Microsoft.Update.Session: search drivers, download, install
 sc config "<service>" start= demand   (on: start= auto)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Performance of this app
 
@@ -392,7 +392,7 @@ sc config "<service>" start= demand   (on: start= auto)
 
 **What it does not do:** Does not affect your games.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Restore points
 
@@ -408,7 +408,7 @@ sc config "<service>" start= demand   (on: start= auto)
 Checkpoint-Computer -Description 'IXC Ignite before changes'
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Scheduled tasks at sign-in
 
@@ -424,7 +424,7 @@ Checkpoint-Computer -Description 'IXC Ignite before changes'
 Task Scheduler: task Enabled = false
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Startup apps
 
@@ -440,7 +440,7 @@ Task Scheduler: task Enabled = false
 Explorer\StartupApproved (the same switch Task Manager uses)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Update options
 
@@ -448,7 +448,7 @@ Explorer\StartupApproved (the same switch Task Manager uses)
 
 **What it does not do:** They do not update anything by themselves.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Update output
 
@@ -456,7 +456,7 @@ Explorer\StartupApproved (the same switch Task Manager uses)
 
 **What it does not do:** It is a record only.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## App updates
 
@@ -466,7 +466,7 @@ Explorer\StartupApproved (the same switch Task Manager uses)
 
 **Undo:** Download an older version from the Releases page.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Vulkan layers
 
@@ -483,7 +483,7 @@ HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers
     <layer .json> = 1 (blocked) or 0 (allowed)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## What this app will and will not do
 
@@ -491,7 +491,7 @@ HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers
 
 **What it does not do:** It is text only.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Start with Windows
 
@@ -507,7 +507,7 @@ HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers
 Task Scheduler task 'IXC Ignite' running IXC-Ignite.exe --tray
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Sensor refresh rate
 
@@ -517,7 +517,7 @@ Task Scheduler task 'IXC Ignite' running IXC-Ignite.exe --tray
 
 **Undo:** Choose another rate.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Restore point before tuning
 
@@ -527,7 +527,7 @@ Task Scheduler task 'IXC Ignite' running IXC-Ignite.exe --tray
 
 **Undo:** Pick Ask me again.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/safety.rs#L34)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/safety.rs#L34)
 
 ## Keep running in the tray
 
@@ -537,7 +537,7 @@ Task Scheduler task 'IXC Ignite' running IXC-Ignite.exe --tray
 
 **Undo:** Switch it off.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Check when the app starts
 
@@ -550,10 +550,10 @@ Task Scheduler task 'IXC Ignite' running IXC-Ignite.exe --tray
 **Exact change:**
 
 ```
-GET https://api.github.com/repos/infernoxc/ixc-pc-ready/releases/latest
+GET https://api.github.com/repos/infernoxc/ixc-ignite/releases/latest
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Leave open apps alone
 
@@ -563,7 +563,7 @@ GET https://api.github.com/repos/infernoxc/ixc-pc-ready/releases/latest
 
 **Undo:** Switch it off.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/updates.rs#L357)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/updates.rs#L357)
 
 ## Restore point before updating
 
@@ -579,7 +579,7 @@ GET https://api.github.com/repos/infernoxc/ixc-pc-ready/releases/latest
 Checkpoint-Computer -Description 'IXC Ignite before updates'
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/updates.rs#L357)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/updates.rs#L357)
 
 ## Retry a failed app once
 
@@ -589,7 +589,7 @@ Checkpoint-Computer -Description 'IXC Ignite before updates'
 
 **Undo:** Switch it off.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/updates.rs#L357)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/updates.rs#L357)
 
 ## Vulkan: Discord overlay
 
@@ -606,7 +606,7 @@ HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
     <this layer's .json> = 1 (blocked) or 0 (allowed)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L309)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/overlays.rs#L309)
 
 ## Vulkan: graphics driver add-on
 
@@ -616,7 +616,7 @@ HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
 
 **Undo:** Nothing to undo.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L309)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/overlays.rs#L309)
 
 ## Vulkan: Epic overlay
 
@@ -633,7 +633,7 @@ HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
     <this layer's .json> = 1 (blocked) or 0 (allowed)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L309)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/overlays.rs#L309)
 
 ## Vulkan: GOG Galaxy overlay
 
@@ -650,7 +650,7 @@ HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
     <this layer's .json> = 1 (blocked) or 0 (allowed)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L309)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/overlays.rs#L309)
 
 ## Vulkan: Medal recorder
 
@@ -667,7 +667,7 @@ HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
     <this layer's .json> = 1 (blocked) or 0 (allowed)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L309)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/overlays.rs#L309)
 
 ## Vulkan: OBS game capture
 
@@ -684,7 +684,7 @@ HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
     <this layer's .json> = 1 (blocked) or 0 (allowed)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L309)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/overlays.rs#L309)
 
 ## Vulkan: other add-on
 
@@ -694,7 +694,7 @@ HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
 
 **Undo:** Nothing to undo.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L309)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/overlays.rs#L309)
 
 ## Vulkan: Overwolf overlay
 
@@ -711,7 +711,7 @@ HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
     <this layer's .json> = 1 (blocked) or 0 (allowed)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L309)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/overlays.rs#L309)
 
 ## Vulkan: Rockstar overlay
 
@@ -728,7 +728,7 @@ HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
     <this layer's .json> = 1 (blocked) or 0 (allowed)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L309)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/overlays.rs#L309)
 
 ## Vulkan: RivaTuner
 
@@ -745,7 +745,7 @@ HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
     <this layer's .json> = 1 (blocked) or 0 (allowed)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L309)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/overlays.rs#L309)
 
 ## Vulkan: Steam overlay
 
@@ -762,7 +762,7 @@ HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
     <this layer's .json> = 1 (blocked) or 0 (allowed)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L309)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/overlays.rs#L309)
 
 ## Vulkan: Steam shader cache (Fossilize)
 
@@ -779,7 +779,7 @@ HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
     <this layer's .json> = 1 (blocked) or 0 (allowed)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L309)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/overlays.rs#L309)
 
 ## Vulkan: Ubisoft overlay
 
@@ -796,5 +796,5 @@ HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
     <this layer's .json> = 1 (blocked) or 0 (allowed)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/overlays.rs#L309)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/overlays.rs#L309)
 

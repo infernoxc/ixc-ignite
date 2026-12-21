@@ -8,7 +8,7 @@ Reads the last 30 days of Windows logs and explains crashes in plain words.
 
 **What it does not do:** Nothing is changed.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Events
 
@@ -16,7 +16,7 @@ Reads the last 30 days of Windows logs and explains crashes in plain words.
 
 **What it does not do:** Nothing is changed.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Likely causes
 
@@ -24,7 +24,7 @@ Reads the last 30 days of Windows logs and explains crashes in plain words.
 
 **What it does not do:** They are guesses, not proof. Nothing is changed.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Log sources
 
@@ -32,7 +32,7 @@ Reads the last 30 days of Windows logs and explains crashes in plain words.
 
 **What it does not do:** Nothing is changed.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Overlay software running now
 
@@ -40,7 +40,7 @@ Reads the last 30 days of Windows logs and explains crashes in plain words.
 
 **What it does not do:** Nothing is closed.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## What looks mismatched on this PC
 
@@ -48,5 +48,5 @@ Reads the last 30 days of Windows logs and explains crashes in plain words.
 
 **What it does not do:** Nothing is changed.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 

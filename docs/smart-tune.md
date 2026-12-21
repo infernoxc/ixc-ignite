@@ -10,7 +10,7 @@ Windows settings for gaming, chosen for your hardware. Each one is read back fro
 
 **Undo:** Revert all.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Best optimize (one click)
 
@@ -26,7 +26,7 @@ Windows settings for gaming, chosen for your hardware. Each one is read back fro
 See each setting's own entry
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## DNS speed test
 
@@ -42,7 +42,7 @@ See each setting's own entry
 Network adapter DNS server list, set through Windows (Win32_NetworkAdapterConfiguration.SetDNSServerSearchOrder), then the DNS cache is cleared.
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## For your hardware (manual steps)
 
@@ -50,7 +50,7 @@ Network adapter DNS server list, set through Windows (Win32_NetworkAdapterConfig
 
 **What it does not do:** The app does not change any of these.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## History
 
@@ -58,7 +58,7 @@ Network adapter DNS server list, set through Windows (Win32_NetworkAdapterConfig
 
 **What it does not do:** It is a record only.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Profiles
 
@@ -68,7 +68,7 @@ Network adapter DNS server list, set through Windows (Win32_NetworkAdapterConfig
 
 **Undo:** Revert all.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Virtual memory
 
@@ -85,7 +85,7 @@ HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management
     PagingFiles = C:\pagefile.sys <start MB> <maximum MB>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## No old 8.3 short file names on new files
 
@@ -102,7 +102,7 @@ HKLM\SYSTEM\CurrentControlSet\Control\FileSystem
     NtfsDisable8dot3NameCreation = 1 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L448)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L448)
 
 ## Turn off activity history upload
 
@@ -121,7 +121,7 @@ HKLM\SOFTWARE\Policies\Microsoft\Windows\System
     UploadUserActivities = 0 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L485)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L485)
 
 ## Turn off the advertising ID
 
@@ -138,7 +138,7 @@ HKCU\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo
     Enabled = 0 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L473)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L473)
 
 ## Stop Store apps running in the background
 
@@ -155,7 +155,7 @@ HKCU\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications
     GlobalUserDisabled = 1 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L369)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L369)
 
 ## No web results in Start search
 
@@ -172,7 +172,7 @@ HKCU\Software\Policies\Microsoft\Windows\Explorer
     DisableSearchBoxSuggestions = 1 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L472)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L472)
 
 ## Browsers close completely when you close them
 
@@ -195,7 +195,7 @@ HKLM\SOFTWARE\Policies\Microsoft\Edge
     StartupBoostEnabled = 0 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L427)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L427)
 
 ## Stop Windows installing sponsored apps
 
@@ -212,7 +212,7 @@ HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent
     DisableWindowsConsumerFeatures = 1 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L483)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L483)
 
 ## Turn off Windows Copilot
 
@@ -229,7 +229,7 @@ HKCU\Software\Policies\Microsoft\Windows\WindowsCopilot
     TurnOffWindowsCopilot = 1 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L470)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L470)
 
 ## Higher priority for the input and window system (CSRSS)
 
@@ -248,7 +248,7 @@ HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\c
     IoPriority = 3 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L410)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L410)
 
 ## Turn off Xbox Game Bar background capture
 
@@ -267,7 +267,7 @@ HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR
     AppCaptureEnabled = 0 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L365)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L365)
 
 ## Full shutdown instead of Fast Startup
 
@@ -284,7 +284,7 @@ HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Power
     HiberbootEnabled = 0 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L370)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L370)
 
 ## Fullscreen optimizations off (all games)
 
@@ -305,7 +305,7 @@ HKCU\System\GameConfigStore
     GameDVR_DXGIHonorFSEWindowsCompatible = 1 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L395)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L395)
 
 ## No Game Bar pop-ups
 
@@ -324,7 +324,7 @@ HKCU\Software\Microsoft\GameBar
     UseNexusForGameBarEnabled = 0 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L391)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L391)
 
 ## Windows Game Mode on
 
@@ -343,7 +343,7 @@ HKCU\Software\Microsoft\GameBar
     AllowAutoGameMode = 1 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L361)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L361)
 
 ## Games get high scheduling priority
 
@@ -366,7 +366,7 @@ HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks
     SFIO Priority = "High" (text)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L348)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L348)
 
 ## Hardware-accelerated GPU scheduling on
 
@@ -383,7 +383,7 @@ HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers
     HwSchMode = 2 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L451)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L451)
 
 ## Smaller mouse and keyboard input buffers
 
@@ -402,7 +402,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\kbdclass\Parameters
     KeyboardDataQueueSize = 32 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L416)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L416)
 
 ## Stop writing 'last opened' times to files
 
@@ -419,7 +419,7 @@ HKLM\SYSTEM\CurrentControlSet\Control\FileSystem
     NtfsDisableLastAccessUpdate = -2147483647 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L447)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L447)
 
 ## Turn off Automatic Maintenance
 
@@ -436,7 +436,7 @@ HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\Maintenance
     MaintenanceDisabled = 1 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L426)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L426)
 
 ## Mouse acceleration off
 
@@ -457,7 +457,7 @@ HKCU\Control Panel\Mouse
     MouseThreshold2 = "0" (text)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L372)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L372)
 
 ## Message-signalled interrupts for the graphics card and network adapter
 
@@ -467,7 +467,7 @@ HKCU\Control Panel\Mouse
 
 **Undo:** Switch it off: the value you had before is written back (or removed if there was none).
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L455)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L455)
 
 ## TCP no-delay on your active network adapter
 
@@ -477,7 +477,7 @@ HKCU\Control Panel\Mouse
 
 **Undo:** Switch it off: the value you had before is written back (or removed if there was none).
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L402)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L402)
 
 ## Remove network throttling
 
@@ -494,7 +494,7 @@ HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile
     NetworkThrottlingIndex = -1 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L346)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L346)
 
 ## Turn off network adapter power saving
 
@@ -504,7 +504,7 @@ HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile
 
 **Undo:** Switch it off: the value you had before is written back (or removed if there was none).
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L463)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L463)
 
 ## Keep Windows' own code in RAM
 
@@ -521,7 +521,7 @@ HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management
     DisablePagingExecutive = 1 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L435)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L435)
 
 ## Turn off the Program Compatibility Assistant
 
@@ -538,7 +538,7 @@ HKLM\SOFTWARE\Policies\Microsoft\Windows\AppCompat
     DisablePCA = 1 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L425)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L425)
 
 ## Ultimate Performance power plan
 
@@ -555,7 +555,7 @@ powercfg /duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61   (only if the pl
 powercfg /setactive <the Ultimate Performance plan>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L385)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L385)
 
 ## Foreground boost for games
 
@@ -572,7 +572,7 @@ HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl
     Win32PrioritySeparation = 38 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L344)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L344)
 
 ## Turn off power throttling
 
@@ -589,7 +589,7 @@ HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling
     PowerThrottlingOff = 1 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L354)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L354)
 
 ## Turn off Recall and AI data analysis
 
@@ -606,7 +606,7 @@ HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI
     DisableAIDataAnalysis = 1 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L471)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L471)
 
 ## No delay for startup apps
 
@@ -623,7 +623,7 @@ HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Serialize
     StartupDelayInMSec = 0 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L359)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L359)
 
 ## No app suggestions, tips or ads in Windows
 
@@ -652,7 +652,7 @@ HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager
     SubscribedContent-353698Enabled = 0 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L474)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L474)
 
 ## Fewer service host processes
 
@@ -669,7 +669,7 @@ HKLM\SYSTEM\CurrentControlSet\Control
     SvcHostSplitThresholdInKB = 33554432 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L441)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L441)
 
 ## Reserve less CPU for background media
 
@@ -686,7 +686,7 @@ HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile
     SystemResponsiveness = 10 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L345)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L345)
 
 ## No tailored experiences from diagnostic data
 
@@ -703,7 +703,7 @@ HKCU\Software\Microsoft\Windows\CurrentVersion\Privacy
     TailoredExperiencesWithDiagnosticDataEnabled = 0 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L490)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L490)
 
 ## Lowest diagnostic data (telemetry)
 
@@ -720,7 +720,7 @@ HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection
     AllowTelemetry = 0 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L489)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L489)
 
 ## Honour game timer requests
 
@@ -737,7 +737,7 @@ HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel
     GlobalTimerResolutionRequests = 1 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L400)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L400)
 
 ## Fewer animations and no transparency
 
@@ -758,7 +758,7 @@ HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize
     EnableTransparency = 0 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L377)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L377)
 
 ## Turn off Windows Error Reporting uploads
 
@@ -775,7 +775,7 @@ HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting
     Disabled = 1 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L424)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L424)
 
 ## Turn off Widgets and the news feed
 
@@ -792,5 +792,5 @@ HKLM\SOFTWARE\Policies\Microsoft\Dsh
     AllowNewsAndInterests = 0 (DWORD)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/tune.rs#L484)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/tune.rs#L484)
 

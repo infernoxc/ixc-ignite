@@ -16,7 +16,7 @@ One switch before you play. Finds your game the moment it starts, picks the best
 The [ScalabilityGroups] section of the game's GameUserSettings.ini
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/boost.rs#L342)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/boost.rs#L342)
 
 ## Best settings for this game
 
@@ -32,7 +32,7 @@ The [ScalabilityGroups] section of the game's GameUserSettings.ini
 Image File Execution Options\<game>.exe\PerfOptions, DirectX UserGpuPreferences, AppCompatFlags Layers, QoS policy
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/boost.rs#L411)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/boost.rs#L411)
 
 ## Finer system timer while you play
 
@@ -48,7 +48,7 @@ Image File Execution Options\<game>.exe\PerfOptions, DirectX UserGpuPreferences,
 NtSetTimerResolution(5000, TRUE) at start, (…, FALSE) at the end
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/boost.rs#L93)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/boost.rs#L93)
 
 ## Refresh-rate check
 
@@ -62,7 +62,7 @@ NtSetTimerResolution(5000, TRUE) at start, (…, FALSE) at the end
 EnumDisplaySettings (read only)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/boost.rs#L215)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/boost.rs#L215)
 
 ## Network priority for games (DSCP 46)
 
@@ -81,7 +81,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\QoS
     Do not use NLA = 1   (needed outside a company domain)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/boost.rs#L163)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/boost.rs#L163)
 
 ## Standby-memory cleaner
 
@@ -97,7 +97,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\QoS
 NtSetSystemInformation(SystemMemoryListInformation, MemoryPurgeStandbyList)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/boost.rs#L130)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/boost.rs#L130)
 
 ## End automatically when the game closes
 
@@ -107,7 +107,7 @@ NtSetSystemInformation(SystemMemoryListInformation, MemoryPurgeStandbyList)
 
 **Undo:** Switch it off.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/game.rs#L364)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/game.rs#L364)
 
 ## Start automatically when a game is detected
 
@@ -117,7 +117,7 @@ NtSetSystemInformation(SystemMemoryListInformation, MemoryPurgeStandbyList)
 
 **Undo:** Switch it off.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/game.rs#L417)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/game.rs#L417)
 
 ## Close apps when auto-started
 
@@ -127,7 +127,7 @@ NtSetSystemInformation(SystemMemoryListInformation, MemoryPurgeStandbyList)
 
 **Undo:** Switch it off.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/game.rs#L646)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/game.rs#L646)
 
 ## Prefer the high-performance GPU
 
@@ -144,7 +144,7 @@ HKCU\Software\Microsoft\DirectX\UserGpuPreferences
     <game .exe path> = GpuPreference=2;
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/game.rs#L99)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/game.rs#L99)
 
 ## Let Process Lasso handle priorities
 
@@ -154,7 +154,7 @@ HKCU\Software\Microsoft\DirectX\UserGpuPreferences
 
 **Undo:** Switch it off.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/game.rs#L191)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/game.rs#L191)
 
 ## Use Streaming mode when OBS is open
 
@@ -164,7 +164,7 @@ HKCU\Software\Microsoft\DirectX\UserGpuPreferences
 
 **Undo:** Switch it off.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/game.rs#L188)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/game.rs#L188)
 
 ## Raise the game's CPU priority
 
@@ -174,7 +174,7 @@ HKCU\Software\Microsoft\DirectX\UserGpuPreferences
 
 **Undo:** Switch it off.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/game.rs#L100)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/game.rs#L100)
 
 ## Free memory when starting
 
@@ -184,7 +184,7 @@ HKCU\Software\Microsoft\DirectX\UserGpuPreferences
 
 **Undo:** Nothing to undo.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/game.rs#L98)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/game.rs#L98)
 
 ## Auto (best per game)
 
@@ -200,7 +200,7 @@ HKCU\Software\Microsoft\DirectX\UserGpuPreferences
 Profiles: see the list in boost.rs
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/game.rs#L70)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/game.rs#L70)
 
 ## Background Intelligent Transfer
 
@@ -216,7 +216,7 @@ Profiles: see the list in boost.rs
 Service Control Manager: stop "BITS" (when the session starts), start "BITS" (when it ends)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/game.rs#L61)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/game.rs#L61)
 
 ## Connected User Experiences and Telemetry
 
@@ -232,7 +232,7 @@ Service Control Manager: stop "BITS" (when the session starts), start "BITS" (wh
 Service Control Manager: stop "DiagTrack" (when the session starts), start "DiagTrack" (when it ends)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/game.rs#L47)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/game.rs#L47)
 
 ## Delivery Optimization
 
@@ -248,7 +248,7 @@ Service Control Manager: stop "DiagTrack" (when the session starts), start "Diag
 Service Control Manager: stop "DoSvc" (when the session starts), start "DoSvc" (when it ends)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/game.rs#L47)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/game.rs#L47)
 
 ## Downloaded Maps Manager
 
@@ -264,7 +264,7 @@ Service Control Manager: stop "DoSvc" (when the session starts), start "DoSvc" (
 Service Control Manager: stop "MapsBroker" (when the session starts), start "MapsBroker" (when it ends)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/game.rs#L47)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/game.rs#L47)
 
 ## Print Spooler
 
@@ -280,7 +280,7 @@ Service Control Manager: stop "MapsBroker" (when the session starts), start "Map
 Service Control Manager: stop "Spooler" (when the session starts), start "Spooler" (when it ends)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/game.rs#L65)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/game.rs#L65)
 
 ## SysMain (Superfetch)
 
@@ -296,7 +296,7 @@ Service Control Manager: stop "Spooler" (when the session starts), start "Spoole
 Service Control Manager: stop "SysMain" (when the session starts), start "SysMain" (when it ends)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/game.rs#L58)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/game.rs#L58)
 
 ## Windows Search indexer
 
@@ -312,7 +312,7 @@ Service Control Manager: stop "SysMain" (when the session starts), start "SysMai
 Service Control Manager: stop "WSearch" (when the session starts), start "WSearch" (when it ends)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/game.rs#L57)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/game.rs#L57)
 
 ## Windows Error Reporting
 
@@ -328,7 +328,7 @@ Service Control Manager: stop "WSearch" (when the session starts), start "WSearc
 Service Control Manager: stop "WerSvc" (when the session starts), start "WerSvc" (when it ends)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/game.rs#L47)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/game.rs#L47)
 
 ## Windows Update
 
@@ -344,5 +344,5 @@ Service Control Manager: stop "WerSvc" (when the session starts), start "WerSvc"
 Service Control Manager: stop "wuauserv" (when the session starts), start "wuauserv" (when it ends)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/game.rs#L62)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/game.rs#L62)
 

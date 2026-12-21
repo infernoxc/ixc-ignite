@@ -16,7 +16,7 @@ Chooses what starts with Windows.
 Service start type of "DiagTrack": Manual (on: Automatic)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/startup.rs#L250)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/startup.rs#L250)
 
 ## Fax
 
@@ -32,7 +32,7 @@ Service start type of "DiagTrack": Manual (on: Automatic)
 Service start type of "Fax": Manual (on: Automatic)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/startup.rs#L259)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/startup.rs#L259)
 
 ## Downloaded Maps Manager
 
@@ -48,7 +48,7 @@ Service start type of "Fax": Manual (on: Automatic)
 Service start type of "MapsBroker": Manual (on: Automatic)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/startup.rs#L251)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/startup.rs#L251)
 
 ## Phone Service
 
@@ -64,7 +64,7 @@ Service start type of "MapsBroker": Manual (on: Automatic)
 Service start type of "PhoneSvc": Manual (on: Automatic)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/startup.rs#L260)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/startup.rs#L260)
 
 ## Remote Registry
 
@@ -80,7 +80,7 @@ Service start type of "PhoneSvc": Manual (on: Automatic)
 Service start type of "RemoteRegistry": Manual (on: Automatic)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/startup.rs#L261)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/startup.rs#L261)
 
 ## Retail Demo Service
 
@@ -96,7 +96,7 @@ Service start type of "RemoteRegistry": Manual (on: Automatic)
 Service start type of "RetailDemo": Manual (on: Automatic)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/startup.rs#L258)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/startup.rs#L258)
 
 ## SysMain (Superfetch)
 
@@ -112,7 +112,7 @@ Service start type of "RetailDemo": Manual (on: Automatic)
 Service start type of "SysMain": Manual (on: Automatic)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/startup.rs#L262)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/startup.rs#L262)
 
 ## Touch Keyboard and Handwriting
 
@@ -128,7 +128,7 @@ Service start type of "SysMain": Manual (on: Automatic)
 Service start type of "TabletInputService": Manual (on: Automatic)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/startup.rs#L264)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/startup.rs#L264)
 
 ## Windows Search indexer
 
@@ -144,7 +144,7 @@ Service start type of "TabletInputService": Manual (on: Automatic)
 Service start type of "WSearch": Manual (on: Automatic)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/startup.rs#L263)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/startup.rs#L263)
 
 ## Windows Error Reporting
 
@@ -160,7 +160,7 @@ Service start type of "WSearch": Manual (on: Automatic)
 Service start type of "WerSvc": Manual (on: Automatic)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/startup.rs#L252)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/startup.rs#L252)
 
 ## Xbox Live Auth Manager
 
@@ -176,7 +176,7 @@ Service start type of "WerSvc": Manual (on: Automatic)
 Service start type of "XblAuthManager": Manual (on: Automatic)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/startup.rs#L253)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/startup.rs#L253)
 
 ## Xbox Live Game Save
 
@@ -192,7 +192,7 @@ Service start type of "XblAuthManager": Manual (on: Automatic)
 Service start type of "XblGameSave": Manual (on: Automatic)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/startup.rs#L254)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/startup.rs#L254)
 
 ## Xbox Accessory Management
 
@@ -208,7 +208,7 @@ Service start type of "XblGameSave": Manual (on: Automatic)
 Service start type of "XboxGipSvc": Manual (on: Automatic)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/startup.rs#L256)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/startup.rs#L256)
 
 ## Xbox Live Networking
 
@@ -224,7 +224,7 @@ Service start type of "XboxGipSvc": Manual (on: Automatic)
 Service start type of "XboxNetApiSvc": Manual (on: Automatic)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/startup.rs#L255)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/startup.rs#L255)
 
 ## Geolocation Service
 
@@ -240,5 +240,5 @@ Service start type of "XboxNetApiSvc": Manual (on: Automatic)
 Service start type of "lfsvc": Manual (on: Automatic)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/startup.rs#L257)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/startup.rs#L257)
 

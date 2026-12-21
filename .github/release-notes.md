@@ -1,14 +1,17 @@
-<a href="https://github.com/infernoxc/ixc-pc-ready/releases/latest/download/IXC-Ignite.exe"><img src="https://raw.githubusercontent.com/infernoxc/ixc-pc-ready/main/docs/download.svg" width="360" alt="Download IXC Ignite"></a>
+<a href="https://github.com/infernoxc/ixc-ignite/releases/latest/download/IXC-Ignite.exe"><img src="https://raw.githubusercontent.com/infernoxc/ixc-ignite/main/docs/download.svg" width="360" alt="Download IXC Ignite"></a>
 
-## IXC Ignite 2.0.1
+## IXC Ignite 2.0.2
 
-**Fixed in 2.0.1:** updating from 1.x now also removes the old *IXC PC Ready* icon from your own Desktop and Start Menu (2.0.0 only removed the shared ones).
+A native **Rust** application: one file, no .NET, no Electron.
+
+- **New home:** the project is now `github.com/infernoxc/ixc-ignite`. Old `ixc-pc-ready` links and 1.x auto-updates keep working (GitHub forwards them).
+- **2.0.1:** updating from 1.x also removes the old *IXC PC Ready* icon from your own Desktop and Start Menu.
 
 ### What 2.0 brings
 
 **IXC PC Ready is now IXC Ignite**, rebuilt from scratch in Rust: one fast native program, about 0.1% CPU and 110 MB RAM while open.
 
-**Download:** [IXC-Ignite.exe](https://github.com/infernoxc/ixc-pc-ready/releases/latest/download/IXC-Ignite.exe) (one file, Windows 10 and 11, 64-bit). Double-click it, click **Yes** to install.
+**Download:** [IXC-Ignite.exe](https://github.com/infernoxc/ixc-ignite/releases/latest/download/IXC-Ignite.exe) (one file, Windows 10 and 11, 64-bit). Double-click it, click **Yes** to install.
 
 Already on 1.x? Press **Check for update**: it updates itself to IXC Ignite, keeps all your settings and backups, and replaces the old icons. (`IXC-PC-Ready.exe` in this release is the same program under the old name, so 1.x can update itself.)
 

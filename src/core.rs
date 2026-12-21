@@ -17,8 +17,8 @@ pub const OLD_EXE: &str = "IXC-PC-Ready.exe";
 pub const MAKER: &str = "InFerNoxC";
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const TAGLINE: &str = "Game boost, tuning and cleanup for Windows gamers";
-pub const REPO_URL: &str = "https://github.com/infernoxc/ixc-pc-ready";
-pub const REPO: &str = "infernoxc/ixc-pc-ready";
+pub const REPO_URL: &str = "https://github.com/infernoxc/ixc-ignite";
+pub const REPO: &str = "infernoxc/ixc-ignite";
 
 // ------------------------------------------------------------------ paths
 

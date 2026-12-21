@@ -16,7 +16,7 @@ Deletes the temporary files and caches you tick, frees cached memory and runs SS
 %APPDATA%\discord\Cache, Code Cache, GPUCache; %LOCALAPPDATA%\Steam\htmlcache; Teams\Cache
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/clean.rs#L579)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/clean.rs#L579)
 
 ## Browser caches
 
@@ -32,7 +32,7 @@ Deletes the temporary files and caches you tick, frees cached memory and runs SS
 Cache, Code Cache and GPUCache folders of each browser profile (Firefox: cache2)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/clean.rs#L586)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/clean.rs#L586)
 
 ## Windows component store cleanup
 
@@ -48,7 +48,7 @@ Cache, Code Cache and GPUCache folders of each browser profile (Firefox: cache2)
 dism /Online /Cleanup-Image /StartComponentCleanup
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/clean.rs#L598)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/clean.rs#L598)
 
 ## Delivery Optimization cache
 
@@ -64,7 +64,7 @@ dism /Online /Cleanup-Image /StartComponentCleanup
 ...\NetworkService\AppData\Local\Microsoft\Windows\DeliveryOptimization\Cache
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/clean.rs#L596)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/clean.rs#L596)
 
 ## Crash dumps and error reports
 
@@ -80,7 +80,7 @@ dism /Online /Cleanup-Image /StartComponentCleanup
 C:\Windows\Minidump, MEMORY.DMP, %LOCALAPPDATA%\CrashDumps, ProgramData\Microsoft\Windows\WER\Report*
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/clean.rs#L548)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/clean.rs#L548)
 
 ## Event logs
 
@@ -96,7 +96,7 @@ C:\Windows\Minidump, MEMORY.DMP, %LOCALAPPDATA%\CrashDumps, ProgramData\Microsof
 wevtutil el, then wevtutil cl <each log>
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/clean.rs#L599)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/clean.rs#L599)
 
 ## Game logs and crash folders
 
@@ -112,7 +112,7 @@ wevtutil el, then wevtutil cl <each log>
 %LOCALAPPDATA%\TslGame\Saved\Logs and \Crashes, VALORANT\Saved\Logs and \Crashes
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/clean.rs#L572)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/clean.rs#L572)
 
 ## Prefetch
 
@@ -128,7 +128,7 @@ wevtutil el, then wevtutil cl <each log>
 C:\Windows\Prefetch\*
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/clean.rs#L553)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/clean.rs#L553)
 
 ## Free memory now
 
@@ -144,7 +144,7 @@ C:\Windows\Prefetch\*
 NtSetSystemInformation: flush modified list, purge standby list
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/clean.rs#L600)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/clean.rs#L600)
 
 ## Recycle Bin
 
@@ -160,7 +160,7 @@ NtSetSystemInformation: flush modified list, purge standby list
 SHEmptyRecycleBin (Windows function)
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/clean.rs#L550)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/clean.rs#L550)
 
 ## AMD shader cache
 
@@ -176,7 +176,7 @@ SHEmptyRecycleBin (Windows function)
 AMD DxCache, DxcCache, GLCache, VkCache folders under %LOCALAPPDATA% and LocalLow
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/clean.rs#L564)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/clean.rs#L564)
 
 ## DirectX shader cache
 
@@ -192,7 +192,7 @@ AMD DxCache, DxcCache, GLCache, VkCache folders under %LOCALAPPDATA% and LocalLo
 %LOCALAPPDATA%\D3DSCache
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/clean.rs#L567)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/clean.rs#L567)
 
 ## Intel graphics cache
 
@@ -208,7 +208,7 @@ AMD DxCache, DxcCache, GLCache, VkCache folders under %LOCALAPPDATA% and LocalLo
 %LOCALAPPDATA%\Intel\ShaderCache and GPUCache
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/clean.rs#L566)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/clean.rs#L566)
 
 ## NVIDIA shader cache
 
@@ -224,7 +224,7 @@ AMD DxCache, DxcCache, GLCache, VkCache folders under %LOCALAPPDATA% and LocalLo
 NVIDIA DXCache, GLCache and NV_Cache folders
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/clean.rs#L565)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/clean.rs#L565)
 
 ## User temporary files
 
@@ -240,7 +240,7 @@ NVIDIA DXCache, GLCache and NV_Cache folders
 %TEMP%\*
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/clean.rs#L528)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/clean.rs#L528)
 
 ## Windows temporary files
 
@@ -256,7 +256,7 @@ NVIDIA DXCache, GLCache and NV_Cache folders
 C:\Windows\Temp\*
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/clean.rs#L532)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/clean.rs#L532)
 
 ## Thumbnail and icon cache
 
@@ -272,7 +272,7 @@ C:\Windows\Temp\*
 %LOCALAPPDATA%\Microsoft\Windows\Explorer\*cache_*.db
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/clean.rs#L537)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/clean.rs#L537)
 
 ## SSD TRIM
 
@@ -288,7 +288,7 @@ C:\Windows\Temp\*
 defrag <drive> /L
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/clean.rs#L601)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/clean.rs#L601)
 
 ## Windows logs
 
@@ -304,7 +304,7 @@ defrag <drive> /L
 C:\Windows\Logs\CBS and \DISM, older than 7 days
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/clean.rs#L542)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/clean.rs#L542)
 
 ## Windows Update download cache
 
@@ -320,7 +320,7 @@ C:\Windows\Logs\CBS and \DISM, older than 7 days
 net stop wuauserv, bits; delete C:\Windows\SoftwareDistribution\Download\*; net start
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/blob/v2.0.0/src/clean.rs#L591)
+[See the code](https://github.com/infernoxc/ixc-ignite/blob/v2.0.0/src/clean.rs#L591)
 
 ## Detailed log
 
@@ -328,7 +328,7 @@ net stop wuauserv, bits; delete C:\Windows\SoftwareDistribution\Download\*; net 
 
 **What it does not do:** It is a record only.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Graphics caches
 
@@ -336,7 +336,7 @@ net stop wuauserv, bits; delete C:\Windows\SoftwareDistribution\Download\*; net 
 
 **What it does not do:** Cleaning them does not make games faster.
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
 ## Scheduled cleanup
 
@@ -352,5 +352,5 @@ net stop wuauserv, bits; delete C:\Windows\SoftwareDistribution\Download\*; net 
 Task Scheduler task 'IXC Ignite Cleanup' running IXC-Ignite.exe --cleanup
 ```
 
-[See the code](https://github.com/infernoxc/ixc-pc-ready/tree/v2.0.0/src)
+[See the code](https://github.com/infernoxc/ixc-ignite/tree/v2.0.0/src)
 
