@@ -1,3 +1,5 @@
+<a href="https://github.com/infernoxc/ixc-pc-ready/releases/latest/download/IXC-Ignite.exe"><img src="https://raw.githubusercontent.com/infernoxc/ixc-pc-ready/main/docs/download.svg" width="360" alt="Download IXC Ignite"></a>
+
 ## IXC Ignite 2.0.1
 
 **Fixed in 2.0.1:** updating from 1.x now also removes the old *IXC PC Ready* icon from your own Desktop and Start Menu (2.0.0 only removed the shared ones).
